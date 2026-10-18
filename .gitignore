@@ -18,4 +18,6 @@ SolveSprint-*
 verification-logs/
 build_verification_pass/
 temp_*
+output/
+tmp/
 

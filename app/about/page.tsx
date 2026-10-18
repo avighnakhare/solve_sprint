@@ -1,132 +1,17 @@
-import Link from "next/link";
-import { TopoPattern } from "@/components/brand/TopoPattern";
-import { EventStatus } from "@/components/editorial/EventStatus";
-import { FounderProfile } from "@/components/editorial/FounderProfile";
-import { SectionIntro } from "@/components/editorial/SectionIntro";
-import { APPROVED_IMAGES } from "@/components/media/approved-media";
+import Image from "next/image";
 import { CONTACT_CONFIG } from "@/lib/site-config";
+import { EventOverview } from "@/components/home/EventOverview";
+import { FinalInvitation } from "@/components/home/FinalInvitation";
 
-export const metadata = {
-  title: "About SolveSprint™",
-  description: "Learn why SolveSprint was founded by high school students and how we are building an in-person challenge event for Charlotte-area students.",
-};
+export const metadata = { title: "Meet the organizers | SolveSprint", description: "Meet the student founders behind SolveSprint, an innovation day connecting high school students and local businesses at NC State University." };
 
 export default function AboutPage() {
   const founders = [
-    {
-      name: CONTACT_CONFIG.avighna.name,
-      role: CONTACT_CONFIG.avighna.role,
-      title: CONTACT_CONFIG.avighna.title,
-      bio: "Focuses on software architecture, website infrastructure, and participant outreach strategy for SolveSprint.",
-      imageSrc: APPROVED_IMAGES["founder-avighna"].src,
-    },
-    {
-      name: CONTACT_CONFIG.kavish.name,
-      role: CONTACT_CONFIG.kavish.role,
-      title: CONTACT_CONFIG.kavish.title,
-      bio: "Leads organization partnerships and local community outreach to bring real challenge briefs to students.",
-      imageSrc: APPROVED_IMAGES["founder-kavish"].src,
-    },
+    { ...CONTACT_CONFIG.avighna, photo: "/images/about/avighna-khare.png", description: "Works on the website, software, and student outreach." },
+    { ...CONTACT_CONFIG.kavish, photo: "/images/about/kavish-shah.png", description: "Connects with businesses and community partners to bring real challenges to the event." },
   ];
-
-  return (
-    <div className="w-full space-y-20 sm:space-y-28 py-12">
-      {/* ── HERO & WHY WE STARTED ── */}
-      <section className="site-container relative pt-12 sm:pt-16">
-        <TopoPattern opacity={0.05} />
-        <div className="max-w-3xl space-y-6">
-          <p className="trail-label text-tangerine font-bold">ABOUT SOLVESPRINT</p>
-          <h1 className="display-hero text-ink">
-            Why we started.
-          </h1>
-          <p className="body-large text-ink-muted">
-            SolveSprint was started by high school students who wanted to create an honest, in-person space where students can tackle real community problems together.
-          </p>
-        </div>
-      </section>
-
-      {/* ── WHAT WE ARE BUILDING ── */}
-      <section className="site-container">
-        <div className="rounded-[28px] border-2 border-ink bg-[#E2F1F5] p-8 sm:p-12 space-y-6 shadow-[6px_6px_0px_0px_#233047]">
-          <span className="inline-block px-3 py-1 rounded-[8px] border-2 border-ink bg-white font-mono text-xs font-bold text-ink uppercase tracking-wider shadow-[2px_2px_0px_0px_#233047]">
-            EVENT CONCEPT
-          </span>
-          <h2 className="display-section text-ink">What we are building</h2>
-          <p className="body-large text-ink max-w-3xl leading-relaxed font-medium">
-            We are designing a 1-day, in-person challenge event. Local organizations bring real, unvarnished questions. High school teams collaborate, prototype solutions, and present what they built to community representatives.
-          </p>
-        </div>
-      </section>
-
-      {/* ── TWO FOUNDER PROFILES ── */}
-      <section className="site-container space-y-12">
-        <SectionIntro
-          label="CO-FOUNDERS"
-          heading="The team behind SolveSprint"
-          supporting="Students working on event structure, organization partnerships, and platform setup."
-        />
-
-        <div className="grid grid-cols-1 md:grid-cols-2 max-w-4xl mx-auto gap-8 lg:gap-12">
-          {founders.map((f) => (
-            <FounderProfile key={f.name} founder={f} />
-          ))}
-        </div>
-      </section>
-
-      {/* ── HONEST EVENT STATUS ── */}
-      <section className="site-container">
-        <EventStatus />
-      </section>
-
-      {/* ── CONTACT INFORMATION ── */}
-      <section className="site-container max-w-2xl space-y-6 border-t-2 border-ink pt-12">
-        <h2 className="heading-support text-ink">Contact SolveSprint</h2>
-        <p className="body-standard text-ink-muted">
-          Have a question about event planning, organization brief submission, or volunteering? Reach out directly.
-        </p>
-
-        <div className="space-y-3 body-standard text-ink font-medium">
-          {CONTACT_CONFIG.avighna.email && (
-            <p>
-              <strong className="text-tangerine">{CONTACT_CONFIG.avighna.name}:</strong>{" "}
-              <a href={`mailto:${CONTACT_CONFIG.avighna.email}`} className="underline hover:text-tangerine">
-                {CONTACT_CONFIG.avighna.email}
-              </a>
-            </p>
-          )}
-          {CONTACT_CONFIG.kavish.email && (
-            <p>
-              <strong className="text-tangerine">{CONTACT_CONFIG.kavish.name}:</strong>{" "}
-              <a href={`mailto:${CONTACT_CONFIG.kavish.email}`} className="underline hover:text-tangerine">
-                {CONTACT_CONFIG.kavish.email}
-              </a>
-            </p>
-          )}
-          {CONTACT_CONFIG.generalEmail && (
-            <p>
-              <strong className="text-tangerine">General Inquiry:</strong>{" "}
-              <a href={`mailto:${CONTACT_CONFIG.generalEmail}`} className="underline hover:text-tangerine">
-                {CONTACT_CONFIG.generalEmail}
-              </a>
-            </p>
-          )}
-          {!CONTACT_CONFIG.avighna.email && !CONTACT_CONFIG.kavish.email && !CONTACT_CONFIG.generalEmail && (
-            <div className="rounded-[14px] bg-paper-light border-2 border-ink p-4 space-y-2 shadow-[2px_2px_0px_0px_#233047]">
-              <p className="text-ink">
-                Direct email addresses are configured during event launch. To submit an inquiry or get involved, please visit our participation hub.
-              </p>
-              <Link href="/get-involved" className="inline-flex items-center gap-2 font-bold text-tangerine hover:underline">
-                <span>Go to Get Involved Hub</span>
-                <span aria-hidden="true">→</span>
-              </Link>
-            </div>
-          )}
-        </div>
-
-        <p className="trail-label text-ink-muted pt-2">
-          {CONTACT_CONFIG.privacyNotice}
-        </p>
-      </section>
-    </div>
-  );
+  return <div className="event-site"><header className="site-container subpage-header"><span className="eyebrow">About SolveSprint</span><h1>Built by students.<br /><em>For what comes next.</em></h1><p>Good ideas don’t have an age requirement. We started SolveSprint to give high school students a chance to work on something that matters outside the classroom.</p></header>
+    <div className="site-container"><section className="about-story"><h2 className="section-title">A real problem.<br /><em>A new perspective.</em></h2><div><p>Local businesses know their communities and the problems they face. Students bring a different way of looking at things. SolveSprint puts both in the same room.</p><p>Our event at NC State University will bring together high school teams and three local businesses for a day of problem solving, building, and presenting. The date, room, company names, admission details, and prizes are to be announced.</p></div></section>
+    <section className="founder-section"><span className="eyebrow">The people behind the day</span><h2 className="section-title">Meet the organizers.</h2><div className="founder-grid">{founders.map((person) => <article key={person.name} className="founder-profile"><Image src={person.photo} alt={person.name} width={220} height={270} /><div><span className="eyebrow">{person.role}</span><h3>{person.name}</h3><p>{person.description}</p>{person.email && <a className="text-link" href={`mailto:${person.email}`}>Say hello <span aria-hidden="true">↗</span></a>}</div></article>)}</div></section>
+    <div className="subpage-event"><EventOverview /></div></div><FinalInvitation /></div>;
 }

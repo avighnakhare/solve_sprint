@@ -9,14 +9,19 @@ export type EventStatus = "PLANNING" | "INTEREST_OPEN" | "REGISTRATION_OPEN" | "
 
 export const EVENT_CONFIG = {
   status: "INTEREST_OPEN" as EventStatus,
-  badgeText: "Event Planning in Progress • Interest Collection Open",
+  badgeText: "Event in planning · Interest open",
+  date: "To be announced",
+  venue: "NC State University, Raleigh, NC",
+  room: "To be announced",
+  prizes: "To be announced",
+  admission: "To be announced",
   shortTitle: "Upcoming In-Person Student Innovation Event",
   headline: "Real problems. Student-built solutions.",
   description:
     "SolveSprint brings local organizations and high school students together for an in-person problem-solving competition. Teams work on real challenges, present their ideas, and receive feedback from professionals.",
-  dateAndVenueStatus: "Date & Location Being Finalized",
+  dateAndVenueStatus: "NC State University · Date & room to be announced",
   statusNote:
-    "Event dates, venue, and challenge briefs are currently being finalized. Submitting your interest form ensures early notification as soon as official registration and prompt details are released.",
+    "The event will be held at NC State University. The date, building, room, business names, admission details, and prizes are to be announced. Submitting your interest form ensures early notification as soon as official registration and prompt details are released.",
 } as const;
 
 export type ContactPerson = {

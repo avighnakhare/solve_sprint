@@ -9,16 +9,16 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        paper: "#FFF8EC",
-        "paper-light": "#FFFDF8",
-        ink: "#233047",
-        "ink-muted": "#526076",
-        tangerine: "#F47731",
+        paper: "#F7F6F2",
+        "paper-light": "#FDFCFA",
+        ink: "#202820",
+        "ink-muted": "#62665F",
+        tangerine: "#CC0000",
         sun: "#F6C74A",
         leaf: "#78A86B",
         lake: "#BFE3EC",
         peach: "#F4C4A7",
-        line: "#D9D3C8",
+        line: "#DADBD3",
         white: "#FFFFFF",
       },
       fontFamily: {

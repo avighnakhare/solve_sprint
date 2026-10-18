@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { Fraunces, Instrument_Sans, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
-import { Footer } from "@/components/footer";
+import { SiteFrame } from "@/components/site-frame";
 import { Navbar } from "@/components/navbar";
+import { Footer } from "@/components/footer";
 
 const fraunces = Fraunces({
   subsets: ["latin"],
@@ -25,13 +26,13 @@ const ibmPlexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "SolveSprint™ | In-Person Student Innovation Events",
+  title: "SolveSprint — A student challenge day",
   description:
-    "SolveSprint is an in-person student innovation competition connecting high school teams with real challenges from local organizations.",
+    "An in-person innovation day at NC State University. High school students tackle real challenges from three local businesses. Event details to be announced.",
   icons: {
-    icon: [{ url: "/brand/solvesprint-mark.png", type: "image/png" }],
-    shortcut: "/brand/solvesprint-mark.png",
-    apple: "/brand/solvesprint-mark.png"
+    icon: [{ url: "/brand/solvesprint-mark.svg", type: "image/svg+xml" }],
+    shortcut: "/brand/solvesprint-mark.svg",
+    apple: "/brand/solvesprint-mark.svg"
   }
 };
 
@@ -39,15 +40,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${fraunces.variable} ${instrumentSans.variable} ${ibmPlexMono.variable}`}
     >
       <body>
-        <a className="skip-link" href="#main-content">Skip to main content</a>
-        <Navbar />
-        <main id="main-content" className="pt-4 sm:pt-6">{children}</main>
-        <Footer />
+        <SiteFrame header={<Navbar />} footer={<Footer />}>{children}</SiteFrame>
       </body>
     </html>
   );
 }
-
