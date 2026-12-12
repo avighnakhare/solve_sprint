@@ -4,6 +4,7 @@ import "./globals.css";
 import { SiteFrame } from "@/components/site-frame";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
+import { PostponementBanner } from "@/components/postponement-banner";
 
 const fraunces = Fraunces({
   subsets: ["latin"],
@@ -44,6 +45,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${fraunces.variable} ${instrumentSans.variable} ${ibmPlexMono.variable}`}
     >
       <body>
+        <PostponementBanner />
         <SiteFrame header={<Navbar />} footer={<Footer />}>{children}</SiteFrame>
       </body>
     </html>
