@@ -1,7 +1,8 @@
+import { SITE_URL } from "@/lib/site-config";
 import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "https://solvesprint.com";
+  const baseUrl = SITE_URL;
   const lastModified = new Date();
 
   return [

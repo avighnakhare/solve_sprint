@@ -42,7 +42,7 @@ export function MobileMenu() {
           {label}<span aria-hidden="true">↗</span>
         </Link>)}
       <Link href="/events" onClick={() => setIsOpen(false)}>Event details<span aria-hidden="true">↗</span></Link>
-      <Link href="/#get-involved" onClick={() => setIsOpen(false)}>Get involved<span aria-hidden="true">↗</span></Link>
+      <Link href="/get-involved" onClick={() => setIsOpen(false)}>Get involved<span aria-hidden="true">↗</span></Link>
     </nav>}
   </div>;
 }

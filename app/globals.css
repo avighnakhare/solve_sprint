@@ -7,7 +7,7 @@
   --paper-light: #FDFCFA;
   --ink: #202820;
   --ink-muted: #62665F;
-  --tangerine: #CC0000;
+  --tangerine: #A32B1E;
   --sun: #F6C74A;
   --leaf: #78A86B;
   --lake: #BFE3EC;
@@ -582,13 +582,13 @@ select:focus {
 }
 
 /* SolveSprint event identity: a quiet canvas, editorial type, and university red. */
-:root { --red: #cc0000; --event-ink: #202820; --event-muted: #62665f; --event-paper: #f7f6f2; --event-line: #dadbd3; }
-html { scroll-padding-top: 112px; }
+:root { --red: #a32b1e; --event-ink: #202820; --event-muted: #62665f; --event-paper: #fff9ed; --event-line: #dadbd3; }
+html { scroll-padding-top: 0; }
 body { margin: 0; font-size: 16px; }
 :where(a, button, summary, [tabindex]):focus-visible { outline: 2px solid var(--red); outline-offset: 5px; }
 [id] { scroll-margin-top: 116px; }
 .site-container { width: min(calc(100% - 112px), 1280px); }
-.site-header { position: sticky; top: -33px; z-index: 50; }
+.site-header { position: sticky; top: 0; z-index: 50; }
 .utility-bar { color: #eceee6; background: var(--event-ink); font-size: 11px; letter-spacing: .025em; }
 .utility-inner { display: flex; align-items: center; justify-content: space-between; height: 33px; }
 .utility-inner > span:last-child { display: flex; gap: 13px; }
@@ -596,8 +596,9 @@ body { margin: 0; font-size: 16px; }
 .navigation-bar { background: var(--event-paper); border-bottom: 1px solid var(--event-line); }
 .navigation-inner { display: flex; height: 85px; justify-content: space-between; align-items: center; gap: 28px; }
 .site-brand { display: inline-flex; flex-direction: column; align-items: flex-start; flex-shrink: 0; color: inherit; }
-.site-wordmark { font-family: var(--font-body), sans-serif; font-size: 29px; line-height: 1; letter-spacing: -.065em; font-weight: 700; white-space: nowrap; }
-.site-wordmark > span { color: var(--red); }
+.site-wordmark { display:block; width:min(192px,49vw); }
+.site-wordmark img { width: 100%; height:auto; }
+
 .site-brand-descriptor { margin-top: 7px; font-size: 10px; letter-spacing: .06em; }
 .site-monogram { display: grid; place-content: center; width: 100%; height: 100%; color: white; background: var(--red); font-size: 25px; font-weight: 700; }
 .desktop-navigation { display: flex; align-items: center; gap: 30px; margin-left: auto; margin-right: 22px; }
@@ -902,14 +903,14 @@ body { margin: 0; font-size: 16px; }
   .founder-profile { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
-  html { scroll-padding-top: 92px; }
+
   [id] { scroll-margin-top: 92px; }
   .site-container { width: calc(100% - 40px); }
   .utility-inner { height: 30px; justify-content: center; font-size: 10px; }
   .utility-inner > span:last-child { display: none; }
-  .site-header { top: -30px; }
+
   .navigation-inner { height: 72px; gap: 15px; }
-  .site-wordmark { font-size: 26px; }
+
   .navigation-actions { gap: 17px; }
   .navigation-cta { display: none; }
   .mobile-menu-panel { padding-inline: 20px; }
@@ -1040,179 +1041,3 @@ body { margin: 0; font-size: 16px; }
 .system-state__inner > span { display: block; color: var(--event-muted); font-size: 15px; line-height: 1.8; }
 .system-state__inner > div { display: flex; flex-wrap: wrap; align-items: center; gap: 25px; margin-top: 30px; }
 .system-state__inner button { border: 1px solid var(--red); background: var(--red); color: white; padding: 12px 25px; font-size: 14px; cursor: pointer; }
-
-.postponement-banner {
-  position: relative;
-  z-index: 60;
-  width: 100%;
-  background: linear-gradient(180deg, #fae096 0%, #f8d987 100%);
-  border-bottom: 1.5px solid #b93b2c;
-  overflow: hidden;
-}
-
-.postponement-banner__inner {
-  display: flex;
-  align-items: center;
-  width: 100%;
-  min-height: 68px;
-}
-
-.postponement-banner__label {
-  flex-shrink: 0;
-  position: relative;
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  margin-left: 24px;
-  padding: 10px 18px;
-  border-radius: 10px;
-  background: #b93b2c;
-  color: #fff8ec;
-  border: 1.5px solid #b93b2c;
-  box-shadow:
-    3px 4px 0 #fff8ec,
-    4px 5px 0 #b93b2c;
-  font-family: Bricolage, var(--font-display), Georgia, serif;
-  font-size: 16px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1;
-  white-space: nowrap;
-}
-
-.postponement-banner .postponement-banner__spark {
-  color: #f8d987;
-  font-size: 14px;
-  line-height: 1;
-  display: inline-block;
-  animation-name: postponement-pulse;
-  animation-duration: 2.2s !important;
-  animation-timing-function: ease-in-out;
-  animation-iteration-count: infinite !important;
-}
-
-.postponement-banner__viewport {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  padding-block: 17px;
-  margin-left: 16px;
-  -webkit-mask-image: linear-gradient(
-    90deg,
-    transparent 0%,
-    #000 3.5%,
-    #000 96.5%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    90deg,
-    transparent 0%,
-    #000 3.5%,
-    #000 96.5%,
-    transparent 100%
-  );
-}
-
-.postponement-banner .postponement-banner__track {
-  display: flex;
-  align-items: center;
-  width: max-content;
-  will-change: transform;
-  animation-name: postponement-marquee-left;
-  animation-duration: 42s !important;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite !important;
-}
-
-.postponement-banner:hover .postponement-banner__track {
-  animation-play-state: paused;
-}
-
-.postponement-banner__group {
-  display: flex;
-  align-items: center;
-  flex-shrink: 0;
-}
-
-.postponement-banner__item {
-  display: inline-flex;
-  align-items: center;
-  gap: 28px;
-  padding-right: 28px;
-  white-space: nowrap;
-}
-
-.postponement-banner__text {
-  color: #6c2e25;
-  font-family: var(--font-body), Instrument Sans, ui-sans-serif, system-ui, sans-serif;
-  font-size: clamp(19px, 1.55vw, 23px);
-  font-weight: 600;
-  line-height: 1.3;
-  letter-spacing: -0.015em;
-}
-
-.postponement-banner__highlight {
-  color: #4f1f18;
-  font-family: Bricolage, var(--font-display), Georgia, serif;
-  font-weight: 800;
-  letter-spacing: -0.025em;
-}
-
-.postponement-banner__sep {
-  color: #6c2e25;
-  font-size: 24px;
-  font-weight: 800;
-  line-height: 1;
-  opacity: 0.45;
-}
-
-@keyframes postponement-marquee-left {
-  0% {
-    transform: translate3d(0%, 0, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-@keyframes postponement-pulse {
-  0%,
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.55;
-    transform: scale(0.88);
-  }
-}
-
-@media (max-width: 700px) {
-  .postponement-banner__inner {
-    min-height: 58px;
-  }
-
-  .postponement-banner__label {
-    margin-left: 14px;
-    padding: 8px 13px;
-    font-size: 13px;
-    gap: 6px;
-    box-shadow:
-      2px 3px 0 #fff8ec,
-      3px 4px 0 #b93b2c;
-  }
-
-  .postponement-banner__viewport {
-    padding-block: 14px;
-    margin-left: 8px;
-  }
-
-  .postponement-banner__text {
-    font-size: 17px;
-  }
-
-  .postponement-banner .postponement-banner__track {
-    animation-duration: 34s !important;
-  }
-}

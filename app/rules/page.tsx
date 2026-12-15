@@ -13,7 +13,7 @@ const TOC = [
   { id: "s2", label: "2. Student Eligibility" },
   { id: "s3", label: "3. Team Formation & Rules" },
   { id: "s4", label: "4. Original Work & AI Tools" },
-  { id: "s5", label: "5. In-Person Pitch Presentations" },
+  { id: "s5", label: "5. Round submissions" },
   { id: "s6", label: "6. Skill-Based Judging & Rubrics" },
   { id: "s7", label: "7. Fair Play & Conduct" },
   { id: "s8", label: "8. Ownership & Portfolios" },
@@ -59,7 +59,7 @@ export default function RulesPage() {
 
       <LegalSection id="s3" number={3} title="Team Formation & Rules">
         <p>
-          Students may register as part of a pre-formed team (typically 2 to 5 members) or individually. Individual participants will be matched with teammates prior to or during event orientation.
+          Students may register as part of a pre-formed team (2 to 4 members) or individually. Individual participants will be matched with teammates prior to or during event orientation.
         </p>
       </LegalSection>
 
@@ -72,9 +72,9 @@ export default function RulesPage() {
         </p>
       </LegalSection>
 
-      <LegalSection id="s5" number={5} title="In-Person Pitch Presentations">
+      <LegalSection id="s5" number={5} title="Round submissions">
         <p>
-          Teams present their solutions live to a panel of judges on event day. Presentations must adhere strictly to allocated pitch time limits (typically 5 to 8 minutes).
+          Each team has 90 minutes per round. Follow the submission instructions in each challenge brief. Judges score all three rounds and the highest combined score wins.
         </p>
       </LegalSection>
 

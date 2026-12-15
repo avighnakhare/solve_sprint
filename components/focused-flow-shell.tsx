@@ -16,7 +16,7 @@ export function FocusedFlowShell({
   return (
     <section className="focused-auth-page">
       <header>
-        <Link href="/" aria-label="SolveSprint™ home"><SiteBrand /></Link>
+        <SiteBrand />
         <p>Already registered? <Link href="/login">Log in</Link></p>
       </header>
       <main>

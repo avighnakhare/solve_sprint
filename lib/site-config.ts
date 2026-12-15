@@ -1,28 +1,40 @@
-/**
- * Central SolveSprint Site Configuration
- *
- * Single source of truth for event status, verified contact records,
- * and interest form URLs.
- */
+// Set an explicitly empty registration URL to return to interest-only signup.
+const registration = process.env.NEXT_PUBLIC_REGISTRATION_URL?.trim() ??
+  "https://docs.google.com/forms/d/e/1FAIpQLScfnJ3H5aKtaEFJi88mbCsfmk_qpGeERSLNoRmpJYWHmiux6g/viewform";
+const form = process.env.NEXT_PUBLIC_STUDENT_FORM_URL?.trim();
+// The legacy fall survey cannot accept January registrations.
+const interest = form?.includes("rwwLtgW6pSrJAxuHA") ? undefined : form;
+const contact = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "avighna.khare1@gmail.com";
+export const SITE_URL = process.env.NEXT_PUBLIC_APP_URL || "https://solve-sprint-ncsu.vercel.app";
+export const STUDENT_ACTION = {
+  label: registration ? "Register free" : interest ? "Join the interest list" : "Join by email",
+  url: registration || interest ||
+    `mailto:${contact}?subject=SolveSprint%202027%20interest&body=Please%20email%20me%20when%20student%20registration%20opens.%20Thank%20you!`,
+  note: registration
+    ? "Each student fills out a separate form, even if you're on a team."
+    : interest ? "Join the list for registration updates. This doesn't reserve a seat."
+      : "Send the email to join the interest list. Registration opens later.",
+};
 
 export type EventStatus = "PLANNING" | "INTEREST_OPEN" | "REGISTRATION_OPEN" | "REGISTRATION_CLOSED" | "COMPLETED";
-
+const date = "Saturday, January 30, 2027";
+const venue = "NC State University, Raleigh, NC";
 export const EVENT_CONFIG = {
-  status: "INTEREST_OPEN" as EventStatus,
-  badgeText: "Event in planning · Interest open",
-  date: "To be announced",
-  venue: "NC State University, Raleigh, NC",
-  room: "To be announced",
-  prizes: "To be announced",
-  admission: "To be announced",
-  shortTitle: "Upcoming In-Person Student Innovation Event",
-  headline: "Real problems. Student-built solutions.",
-  description:
-    "SolveSprint brings local organizations and high school students together for an in-person problem-solving competition. Teams work on real challenges, present their ideas, and receive feedback from professionals.",
-  dateAndVenueStatus: "NC State University · Date & room to be announced",
-  statusNote:
-    "The event will be held at NC State University. The date, building, room, business names, admission details, and prizes are to be announced. Submitting your interest form ensures early notification as soon as official registration and prompt details are released.",
-} as const;
+  status: (registration ? "REGISTRATION_OPEN" : "INTEREST_OPEN") as EventStatus,
+  badgeText: registration ? "Registration open" : "Student interest list open",
+  date,
+  venue,
+  room: "",
+  parking: "",
+  prizes: "",
+  admission: "Free",
+  hours: "10:00 AM to 4:45 PM",
+  shortTitle: "SolveSprint 2027",
+  headline: "A business competition for high school students",
+  description: `Compete in teams of 2 to 4 at NC State in Raleigh on ${date}. Tackle three local business challenges. Admission and lunch are free.`,
+  dateAndVenueStatus: `${date} at ${venue}`,
+  statusNote: STUDENT_ACTION.note,
+};
 
 export type ContactPerson = {
   name: string;
@@ -49,7 +61,7 @@ export const CONTACT_CONFIG: {
     title: "Outreach Specialist",
     email: process.env.NEXT_PUBLIC_KAVISH_EMAIL || null,
   },
-  generalEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "avighna.khare1@gmail.com",
+  generalEmail: contact,
   privacyNotice:
     "We respect your privacy. Contact information is used solely to respond to inquiries regarding SolveSprint student innovation events.",
 };
@@ -70,14 +82,14 @@ export type FormConfig = {
 export const FORM_CONFIGS: Record<FormRole, FormConfig> = {
   student: {
     role: "student",
-    label: "Student Interest",
-    buttonText: "Fill Student Interest Form",
-    url: process.env.NEXT_PUBLIC_STUDENT_FORM_URL || "https://forms.gle/rwwLtgW6pSrJAxuHA",
+    label: STUDENT_ACTION.label,
+    buttonText: STUDENT_ACTION.label,
+    url: STUDENT_ACTION.url,
     description:
-      "Share your interest in joining a future SolveSprint event. Complete our official student form to receive direct event and registration updates.",
+      STUDENT_ACTION.note,
     commitment: "In-person event day + team prep",
     whoItIsFor: "High school students interested in hands-on problem solving, teamwork, and pitch feedback",
-    privacyNote: "Information submitted is used exclusively to send event updates and registration links.",
+    privacyNote: "We use student details to coordinate participation and send event updates.",
   },
   volunteer: {
     role: "volunteer",

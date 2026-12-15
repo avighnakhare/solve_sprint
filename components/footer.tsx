@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { SiteBrand } from "./site-brand";
-import { NCStateLogo } from "./brand/NCStateLogo";
 import { CONTACT_CONFIG } from "@/lib/site-config";
 
 export function Footer() {
@@ -8,8 +7,7 @@ export function Footer() {
     <div className="footer-main">
       <div className="footer-intro">
         <SiteBrand />
-        <p>Student ideas. Real business challenges.<br />A day to see what you can do.</p>
-        <NCStateLogo />
+        <p>A free business competition for high school students in Raleigh.</p>
         <span className="footer-campus-label">NC State University · Raleigh, North Carolina</span>
       </div>
       <div><p className="eyebrow">Explore</p><nav aria-label="Footer navigation">

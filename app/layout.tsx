@@ -4,7 +4,7 @@ import "./globals.css";
 import { SiteFrame } from "@/components/site-frame";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
-import { PostponementBanner } from "@/components/postponement-banner";
+import { EVENT_CONFIG, SITE_URL } from "@/lib/site-config";
 
 const fraunces = Fraunces({
   subsets: ["latin"],
@@ -27,13 +27,13 @@ const ibmPlexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "SolveSprint — A student challenge day",
-  description:
-    "An in-person innovation day at NC State University. High school students tackle real challenges from three local businesses. Event details to be announced.",
+  metadataBase: new URL(SITE_URL),
+  title: EVENT_CONFIG.shortTitle,
+  description: EVENT_CONFIG.description,
   icons: {
-    icon: [{ url: "/brand/solvesprint-mark.svg", type: "image/svg+xml" }],
-    shortcut: "/brand/solvesprint-mark.svg",
-    apple: "/brand/solvesprint-mark.svg"
+    icon: [{ url: "/brand/mark.svg", type: "image/svg+xml" }],
+    shortcut: "/brand/mark.svg",
+    apple: "/brand/touch.png"
   }
 };
 
@@ -45,7 +45,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${fraunces.variable} ${instrumentSans.variable} ${ibmPlexMono.variable}`}
     >
       <body>
-        <PostponementBanner />
         <SiteFrame header={<Navbar />} footer={<Footer />}>{children}</SiteFrame>
       </body>
     </html>
