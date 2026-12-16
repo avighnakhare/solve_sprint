@@ -3,17 +3,17 @@ import { LegalPage, LegalSection, LegalCallout } from "@/components/legal-page";
 import { LEGAL_META } from "@/lib/legal-meta";
 
 export const metadata: Metadata = {
-  title: "Accessibility Statement | SolveSprint",
+  title: "Accessibility | SolveSprint",
   description:
     "SolveSprint's commitment to WCAG 2.2 Level AA digital accessibility, known limitations, and how to request assistance.",
 };
 
 const TOC = [
-  { id: "s1", label: "1. Our commitment" },
-  { id: "s2", label: "2. Conformance status" },
-  { id: "s3", label: "3. Technical approach" },
+  { id: "s1", label: "1. Our accessibility goal" },
+  { id: "s2", label: "2. Audit status" },
+  { id: "s3", label: "3. How the site works" },
   { id: "s4", label: "4. Known limitations" },
-  { id: "s5", label: "5. Feedback and assistance" },
+  { id: "s5", label: "5. Get help or give feedback" },
   { id: "s6", label: "6. Formal complaints" },
 ];
 
@@ -21,8 +21,8 @@ export default function AccessibilityPage() {
   return (
     <LegalPage
       eyebrow="Privacy and Trust"
-      title="Accessibility Statement"
-      summary="SolveSprint is committed to ensuring digital accessibility for people of all abilities. Our target standard is WCAG 2.2 Level AA. This page describes our approach, known limitations, and how to report accessibility barriers."
+      title="Accessibility"
+      summary="How to get help using the website, report a barrier or check our progress toward WCAG 2.2 Level AA."
       toc={TOC}
       meta={{
         version: LEGAL_META.version,
@@ -34,12 +34,9 @@ export default function AccessibilityPage() {
         ],
       }}
     >
-      <LegalSection id="s1" number={1} title="Our commitment">
+      <LegalSection id="s1" number={1} title="Our accessibility goal">
         <p>
-          SolveSprint is designed and built to be accessible across desktop and
-          mobile devices. We are committed to providing an inclusive experience
-          for students, guardians, host organizations, judges, and all visitors,
-          regardless of disability or assistive technology used.
+          We want everyone to be able to use SolveSprint on a computer or phone, including people who use assistive technology.
         </p>
         <p>
           Our target standard is the{" "}
@@ -50,13 +47,13 @@ export default function AccessibilityPage() {
         </p>
       </LegalSection>
 
-      <LegalSection id="s2" number={2} title="Conformance status">
+      <LegalSection id="s2" number={2} title="Audit status">
         <LegalCallout variant="note">
-          SolveSprint is in active development. A formal accessibility audit against WCAG 2.2 Level AA has not yet been completed. This statement reflects our design intent and current known limitations. A full audit and updated conformance claim will be published before the platform opens for general enrollment.
+          We have not completed a formal WCAG 2.2 Level AA audit. This page describes our goals and known limitations. We plan to publish the audit and an updated statement before general enrollment opens.
         </LegalCallout>
       </LegalSection>
 
-      <LegalSection id="s3" number={3} title="Technical approach">
+      <LegalSection id="s3" number={3} title="How the site works">
         <p>We incorporate the following practices to support accessibility:</p>
         <ul>
           <li>
@@ -125,7 +122,7 @@ export default function AccessibilityPage() {
         </p>
       </LegalSection>
 
-      <LegalSection id="s5" number={5} title="Feedback and assistance">
+      <LegalSection id="s5" number={5} title="Get help or give feedback">
         <p>
           If you encounter an accessibility barrier on SolveSprint or need
           assistance completing a task due to a disability, please contact us:

@@ -3,30 +3,30 @@ import { LegalPage, LegalSection, LegalCallout } from "@/components/legal-page";
 import { LEGAL_META } from "@/lib/legal-meta";
 
 export const metadata: Metadata = {
-  title: "Event Rules | SolveSprint™",
+  title: "Event rules | SolveSprint",
   description:
     "Participation standards, team formation, skill-based judging rubrics, original work requirements, and competition rules for SolveSprint in-person student innovation events.",
 };
 
 const TOC = [
-  { id: "s1", label: "1. Event Purpose & Free Entry" },
-  { id: "s2", label: "2. Student Eligibility" },
-  { id: "s3", label: "3. Team Formation & Rules" },
-  { id: "s4", label: "4. Original Work & AI Tools" },
-  { id: "s5", label: "5. Round submissions" },
-  { id: "s6", label: "6. Skill-Based Judging & Rubrics" },
-  { id: "s7", label: "7. Fair Play & Conduct" },
-  { id: "s8", label: "8. Ownership & Portfolios" },
-  { id: "s9", label: "9. Media Consent & Publicity" },
-  { id: "s10", label: "10. Enforcement & Questions" },
+  { id: "s1", label: "1. Free entry" },
+  { id: "s2", label: "2. Who can compete" },
+  { id: "s3", label: "3. Joining a team" },
+  { id: "s4", label: "4. Original work and AI" },
+  { id: "s5", label: "5. Submitting your work" },
+  { id: "s6", label: "6. How judging works" },
+  { id: "s7", label: "7. Fair play" },
+  { id: "s8", label: "8. Ownership and portfolios" },
+  { id: "s9", label: "9. Photos and videos" },
+  { id: "s10", label: "10. Questions about the rules" },
 ];
 
 export default function RulesPage() {
   return (
     <LegalPage
       eyebrow="Participation"
-      title="Event Rules"
-      summary="The baseline participation standards, team guidelines, original work expectations, and skill-based judging rules for SolveSprint in-person student innovation events."
+      title="Event rules"
+      summary="Who can enter, how teams compete and how judges decide the winner."
       toc={TOC}
       meta={{
         version: LEGAL_META.version,
@@ -41,71 +41,47 @@ export default function RulesPage() {
         ],
       }}
     >
-      <LegalCallout variant="warning">
-        This document specifies standard rules for SolveSprint in-person student innovation events. Specific challenge prompts may include additional criteria provided in event briefs.
-      </LegalCallout>
+      <LegalCallout>Each business may add criteria to its challenge. Read the brief before you start each round.</LegalCallout>
 
-      <LegalSection id="s1" number={1} title="Event Purpose & Free Entry">
-        <p>
-          SolveSprint events are free skill-based innovation competitions for high school student teams. No entry fee or purchase is required to participate or receive recognition.
-        </p>
+      <LegalSection id="s1" number={1} title="Free entry">
+        <p>High school teams compete on skill. You don&apos;t have to pay or buy anything to compete or receive recognition.</p>
       </LegalSection>
 
-      <LegalSection id="s2" number={2} title="Student Eligibility">
-        <p>
-          Events are open to enrolled high school students (grades 9–12, ages 13–18). Minors must have permission from a parent or legal guardian to attend in-person competition sessions.
-        </p>
+      <LegalSection id="s2" number={2} title="Who can compete">
+        <p>You must be enrolled in grades 9 to 12 and be 13 to 18 years old. If you&apos;re under 18, you need permission from a parent or legal guardian to attend.</p>
       </LegalSection>
 
-      <LegalSection id="s3" number={3} title="Team Formation & Rules">
-        <p>
-          Students may register as part of a pre-formed team (2 to 4 members) or individually. Individual participants will be matched with teammates prior to or during event orientation.
-        </p>
+      <LegalSection id="s3" number={3} title="Joining a team">
+        <p>Register on your own or with a team of 2 to 4. If you sign up alone, we&apos;ll match you with teammates before or during orientation.</p>
       </LegalSection>
 
-      <LegalSection id="s4" number={4} title="Original Work & AI Tools">
-        <p>
-          All solutions, slide decks, prototypes, and recommendations presented at SolveSprint events must represent the original work of the student team created during the event.
-        </p>
-        <p>
-          Generative AI tools (such as LLMs or design tools) may be used as research and drafting aids if permitted by the specific challenge brief, but must be disclosed and must not replace student analysis or pitch delivery.
-        </p>
+      <LegalSection id="s4" number={4} title="Original work and AI">
+        <p>Your team must create its own work during the event. This includes slides, prototypes, recommendations and the solution you present.</p>
+        <p>You can use AI for research or drafting only if the challenge allows it. Explain how you used it. Your team must do the analysis and deliver the pitch.</p>
       </LegalSection>
 
-      <LegalSection id="s5" number={5} title="Round submissions">
-        <p>
-          Each team has 90 minutes per round. Follow the submission instructions in each challenge brief. Judges score all three rounds and the highest combined score wins.
-        </p>
+      <LegalSection id="s5" number={5} title="Submitting your work">
+        <p>You have 90 minutes per round. Each challenge brief tells you what to submit and how to send it.</p>
       </LegalSection>
 
-      <LegalSection id="s6" number={6} title="Skill-Based Judging & Rubrics">
-        <p>
-          Judging is skill-based and conducted by qualified professionals using transparent evaluation rubrics. Criteria include problem analysis, feasibility, research evidence, originality, and presentation quality.
-        </p>
+      <LegalSection id="s6" number={6} title="How judging works">
+        <p>Qualified judges use a shared rubric to assess how well you understand the problem, whether your idea could work, the evidence behind it, its originality and how clearly you present it. The team with the highest combined score across all three rounds wins.</p>
       </LegalSection>
 
-      <LegalSection id="s7" number={7} title="Fair Play & Conduct">
-        <p>
-          Teams must compete honestly and treat fellow participants, volunteers, organization hosts, and judges with respect. Any plagiarism, disruptive behavior, or harassment will result in immediate disqualification.
-        </p>
+      <LegalSection id="s7" number={7} title="Fair play">
+        <p>Compete honestly. Treat other students, volunteers, hosts and judges with respect. Plagiarism, disruptive behavior or harassment results in immediate disqualification.</p>
       </LegalSection>
 
-      <LegalSection id="s8" number={8} title="Ownership & Portfolios">
-        <p>
-          Student teams retain ownership of their original work created during the event. Students may feature their event solutions in personal portfolios, resumes, and college applications.
-        </p>
+      <LegalSection id="s8" number={8} title="Ownership and portfolios">
+        <p>Your team owns the original work it creates during the event. You can include it in portfolios, resumes and college applications.</p>
       </LegalSection>
 
-      <LegalSection id="s9" number={9} title="Media Consent & Publicity">
-        <p>
-          Photographs or video recordings taken during in-person events featuring minor participants require explicit parental/guardian media consent.
-        </p>
+      <LegalSection id="s9" number={9} title="Photos and videos">
+        <p>Before anyone photographs or records video of a student under 18 at the event, a parent or guardian must give explicit permission.</p>
       </LegalSection>
 
-      <LegalSection id="s10" number={10} title="Enforcement & Questions">
-        <p>
-          Event coordinators enforce these rules to maintain a safe, fair, and encouraging environment. For questions regarding rules, reach out via the <a href="/get-involved">Get Involved page</a>.
-        </p>
+      <LegalSection id="s10" number={10} title="Questions about the rules">
+        <p>Event coordinators enforce these rules. If you have a question, <a href="/legal#contact">contact the organizers</a>.</p>
       </LegalSection>
     </LegalPage>
   );

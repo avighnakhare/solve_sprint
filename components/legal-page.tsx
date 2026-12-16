@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 
 export interface TocItem {
@@ -20,7 +20,6 @@ export interface LegalDocMeta {
 }
 
 export function LegalPage({
-  eyebrow,
   title,
   summary,
   toc,
@@ -34,140 +33,78 @@ export function LegalPage({
   meta?: LegalDocMeta;
   children: ReactNode;
 }) {
-  const [tocOpen, setTocOpen] = useState(false);
 
+  const [active, setActive] = useState("");
+  useEffect(() => {
+    if (!toc?.length) return;
+    const sections = toc.map(item => document.getElementById(item.id));
+    function syncSection() {
+      let current = "";
+      for (const section of sections) {
+        if (section && section.getBoundingClientRect().top <= 140) current = section.id;
+      }
+      setActive(current);
+    }
+    syncSection();
+    window.addEventListener("scroll", syncSection, { passive: true });
+    window.addEventListener("resize", syncSection);
+    return () => {
+      window.removeEventListener("scroll", syncSection);
+      window.removeEventListener("resize", syncSection);
+    };
+  }, [toc]);
+
+  const contents = toc?.length ? (
+    <ol>
+      {toc.map(item => (
+        <li key={item.id}>
+          <a href={"#" + item.id} aria-current={active === item.id ? "location" : undefined}
+            onClick={event => {
+              const menu = event.currentTarget.closest("details");
+              if (menu) menu.open = false;
+            }}>
+            {item.label.replace(/^\d+\.\s*/, "")}
+          </a>
+        </li>
+      ))}
+    </ol>
+  ) : null;
+  const links = meta?.relatedLinks?.filter(item => item.href !== "/legal");
+  const pending = meta?.effectiveDate === "Pending attorney review";
   return (
-    <article className="lp-article">
-      {/* ── Document header ── */}
+    <article className="lp-article" id="document">
       <header className="lp-header">
-        <div className="lp-header__inner">
-          <Link href="/legal" className="lp-back">
-            ← Legal &amp; Safety
-          </Link>
-          <p className="lp-eyebrow">{eyebrow}</p>
-          <h1 className="lp-title">{title}</h1>
-          <p className="lp-summary">{summary}</p>
-
-          {/* Metadata row */}
-          {meta && (
-            <dl className="lp-meta-row">
-              {meta.version && (
-                <>
-                  <dt>Version</dt>
-                  <dd>{meta.version}</dd>
-                </>
-              )}
-              {meta.effectiveDate && (
-                <>
-                  <dt>Effective</dt>
-                  <dd>{meta.effectiveDate}</dd>
-                </>
-              )}
-              {meta.lastUpdated && (
-                <>
-                  <dt>Updated</dt>
-                  <dd>{meta.lastUpdated}</dd>
-                </>
-              )}
-              {meta.jurisdiction && (
-                <>
-                  <dt>Jurisdiction</dt>
-                  <dd>{meta.jurisdiction}</dd>
-                </>
-              )}
-              {meta.contact !== undefined && (
-                <>
-                  <dt>Contact</dt>
-                  <dd>
-                    {meta.contact ? (
-                      <a href={`mailto:${meta.contact}`}>{meta.contact}</a>
-                    ) : (
-                      <a href="/legal#contact">Contact SolveSprint</a>
-                    )}
-                  </dd>
-                </>
-              )}
-              {meta.archiveHref && (
-                <>
-                  <dt>Archive</dt>
-                  <dd>
-                    <a href={meta.archiveHref}>Previous versions</a>
-                  </dd>
-                </>
-              )}
-            </dl>
-          )}
-        </div>
+        <Link href="/legal" className="lp-back">← Rules and policies</Link>
+        <h1>{title}</h1>
+        <p className="lp-summary">{summary}</p>
+        {meta && (
+          <div className="lp-meta">
+            {meta.lastUpdated && <span>Updated {meta.lastUpdated}</span>}
+            {meta.version && <span>Version {meta.version.split(/ +/)[0]}</span>}
+            {meta.effectiveDate && <span>{pending ? "Draft pending attorney review" : "Effective " + meta.effectiveDate}</span>}
+            {meta.jurisdiction && <span>{meta.jurisdiction}</span>}
+            {meta.archiveHref && <a href={meta.archiveHref}>Previous versions</a>}
+          </div>
+        )}
       </header>
-
-      {/* ── Body: sidebar TOC + content ── */}
       <div className="lp-body">
-        {/* Mobile TOC toggle */}
-        {toc && toc.length > 0 && (
-          <div className="lp-toc-mobile">
-            <button
-              className="lp-toc-toggle"
-              aria-expanded={tocOpen}
-              onClick={() => setTocOpen((o) => !o)}
-            >
-              On this page
-              <span className="lp-toc-toggle__icon" aria-hidden="true">
-                {tocOpen ? "▲" : "▼"}
-              </span>
-            </button>
-            {tocOpen && (
-              <nav className="lp-toc-panel" aria-label="On this page">
-                <ol>
-                  {toc.map((item) => (
-                    <li key={item.id}>
-                      <a href={`#${item.id}`} onClick={() => setTocOpen(false)}>
-                        {item.label}
-                      </a>
-                    </li>
-                  ))}
-                </ol>
-              </nav>
-            )}
-          </div>
-        )}
-
-        {/* Desktop sticky sidebar */}
-        {toc && toc.length > 0 && (
-          <aside className="lp-toc-sidebar" aria-label="On this page">
-            <p className="lp-toc-sidebar__heading">On this page</p>
-            <nav>
-              <ol>
-                {toc.map((item) => (
-                  <li key={item.id}>
-                    <a href={`#${item.id}`}>{item.label}</a>
-                  </li>
-                ))}
-              </ol>
-            </nav>
-          </aside>
-        )}
-
-        {/* Document content */}
-        <div className={`lp-content${toc && toc.length ? " lp-content--with-toc" : ""}`}>
+        {contents && <>
+          <details className="lp-mobile">
+            <summary>Jump to a section</summary>
+            <nav aria-label="Sections">{contents}</nav>
+          </details>
+          <nav className="lp-index" aria-label="On this page">
+            <h2>On this page</h2>
+            {contents}
+          </nav>
+        </>}
+        <div className="lp-content">
           {children}
-
-          {/* Related links */}
-          {meta?.relatedLinks && meta.relatedLinks.length > 0 && (
-            <div className="lp-related">
-              <p className="lp-related__heading">Related documents</p>
-              <ul>
-                {meta.relatedLinks.map((l) => (
-                  <li key={l.href}>
-                    <Link href={l.href}>{l.label}</Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-
-          <div className="lp-footer-nav">
-            <Link href="/legal">← Back to Legal &amp; Safety</Link>
-          </div>
+          <nav className="lp-end" aria-label="More information">
+            {links?.map(item => <Link key={item.href} href={item.href}>{item.label}</Link>)}
+            <a href={meta?.contact ? "mailto:" + meta.contact : "/legal#contact"}>Contact SolveSprint</a>
+            <a href="#document">Back to top ↑</a>
+          </nav>
         </div>
       </div>
     </article>
@@ -186,11 +123,11 @@ export function LegalSection({
   children: ReactNode;
 }) {
   return (
-    <section className="lp-section" id={id}>
+    <section className="lp-section" id={id} tabIndex={-1}>
       <h2 className="lp-section__heading">
         {number !== undefined && (
           <span className="lp-section__num" aria-hidden="true">
-            {number}.&nbsp;
+            {number}.
           </span>
         )}
         {title}

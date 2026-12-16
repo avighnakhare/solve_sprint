@@ -8,7 +8,7 @@ export function Footer() {
       <div className="footer-intro">
         <SiteBrand />
         <p>A free business competition for high school students in Raleigh.</p>
-        <span className="footer-campus-label">NC State University · Raleigh, North Carolina</span>
+        <span className="footer-campus-label">NC State University, Raleigh, North Carolina</span>
       </div>
       <div><p className="eyebrow">Explore</p><nav aria-label="Footer navigation">
         <Link href="/events">The next event</Link>
@@ -24,7 +24,7 @@ export function Footer() {
     </div>
     <div className="footer-bottom">
       <p>© {new Date().getFullYear()} SolveSprint</p>
-      <div><Link href="/legal/privacy">Privacy</Link><Link href="/legal/conduct">Code of conduct</Link><Link href="/legal/accessibility">Accessibility</Link></div>
+      <div><Link href="/rules">Rules</Link><Link href="/privacy">Privacy</Link><Link href="/code-of-conduct">Code of conduct</Link><Link href="/accessibility">Accessibility</Link></div>
       <a href="#main-content" className="back-to-top">Back to top <span aria-hidden="true">↑</span></a>
     </div>
   </div></footer>;

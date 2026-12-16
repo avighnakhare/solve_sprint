@@ -1,166 +1,56 @@
-import type { Metadata } from "next";
 import Link from "next/link";
-import { LEGAL_META } from "@/lib/legal-meta";
+import { ArrowRight } from "lucide-react";
+import { CONTACT_CONFIG } from "@/lib/site-config";
 
-export const metadata: Metadata = {
-  title: "Legal & Safety Hub | SolveSprint™",
-  description:
-    "SolveSprint event rules, privacy practices, safety standards, terms of use, and legal disclosures for in-person student innovation competitions.",
+export const metadata = {
+  title: "Rules and policies | SolveSprint",
+  description: "Competition rules, safety, accessibility and privacy information for students and families.",
 };
 
-interface HubEntry {
-  title: string;
-  desc: string;
-  href: string;
-  version: string;
-  effectiveDate: string;
-}
-
-interface HubGroup {
-  title: string;
-  entries: HubEntry[];
-}
-
-const VERSION = LEGAL_META.version;
-const EFFECTIVE = LEGAL_META.effectiveDate;
-
-const groups: HubGroup[] = [
-  {
-    title: "Participation & Event Rules",
-    entries: [
-      {
-        title: "Event Rules",
-        desc: "Baseline participation standards, team formation guidelines, skill-based judging rubrics, and original work expectations for in-person events.",
-        href: "/rules",
-        version: VERSION,
-        effectiveDate: EFFECTIVE,
-      },
-      {
-        title: "Code of Conduct & Youth Safety",
-        desc: "Expected behavior, prohibited conduct, adult-minor safety standards, and safety reporting instructions.",
-        href: "/code-of-conduct",
-        version: VERSION,
-        effectiveDate: EFFECTIVE,
-      },
-    ],
-  },
-  {
-    title: "Platform Agreements & Policies",
-    entries: [
-      {
-        title: "Terms of Use",
-        desc: "The agreement governing website access, in-person event participation, organization proposals, intellectual property, and disclaimers.",
-        href: "/terms",
-        version: VERSION,
-        effectiveDate: EFFECTIVE,
-      },
-      {
-        title: "Privacy Policy",
-        desc: "How SolveSprint collects, uses, and protects personal data submitted through event interest forms.",
-        href: "/privacy",
-        version: VERSION,
-        effectiveDate: EFFECTIVE,
-      },
-      {
-        title: "Cookie Notice",
-        desc: "Details on website cookies and third-party Google Form processing.",
-        href: "/cookie-policy",
-        version: VERSION,
-        effectiveDate: EFFECTIVE,
-      },
-    ],
-  },
-  {
-    title: "Accessibility & Security",
-    entries: [
-      {
-        title: "Accessibility Statement",
-        desc: "Our commitment to web accessibility standards and accommodation support for event participants.",
-        href: "/accessibility",
-        version: VERSION,
-        effectiveDate: EFFECTIVE,
-      },
-      {
-        title: "Security Reporting",
-        desc: "Instructions for responsible security vulnerability disclosure.",
-        href: "/security-reporting",
-        version: VERSION,
-        effectiveDate: EFFECTIVE,
-      },
-      {
-        title: "DMCA & Copyright Policy",
-        desc: "Procedures for submitting copyright infringement notices.",
-        href: "/dmca",
-        version: VERSION,
-        effectiveDate: EFFECTIVE,
-      },
-    ],
-  },
-];
+const groups = [
+  ["Competition day", [
+    ["/rules", "Event rules", "Who can compete, how to join a team and how judges score each round."],
+    ["/code-of-conduct", "Code of conduct and youth safety", "What we expect from students and adults, and how to report a concern."],
+    ["/accessibility", "Accessibility", "Get help with the website or tell us about a barrier."],
+  ]],
+  ["Your information", [
+    ["/privacy", "Privacy policy", "What we collect through forms and how to ask us to remove your details."],
+    ["/cookie-policy", "Cookies", "How the website and Google Forms use cookies."],
+    ["/security-reporting", "Report a security issue", "How to tell us about a technical issue that could put data at risk."],
+  ]],
+  ["Terms and ownership", [
+    ["/terms", "Terms of use", "Terms for using the site, attending events and volunteering."],
+    ["/dmca", "Copyright and student work", "Who owns your work and how to report copyright infringement."],
+  ]],
+] as const;
 
 export default function LegalHubPage() {
   return (
-    <div className="bg-paper min-h-screen text-ink">
-      <section className="border-b border-line py-16 lg:py-24 bg-paper-light">
-        <div className="site-container">
-          <div className="max-w-3xl space-y-4">
-            <span className="trail-label text-tangerine font-bold">
-              GOVERNANCE &amp; DISCLOSURES
-            </span>
-            <h1 className="display-hero text-ink">
-              Legal &amp; Safety Hub
-            </h1>
-            <p className="body-large text-ink-muted">
-              Find SolveSprint&apos;s event rules, privacy practices, safety standards, terms of use, and legal disclosures for in-person student innovation competitions.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-16 lg:py-24 border-b border-line bg-paper">
-        <div className="site-container">
-          <div className="space-y-16">
-            {groups.map((group) => (
-              <div key={group.title} className="space-y-8">
-                <h2 className="display-section text-ink border-b border-line pb-4">
-                  {group.title}
-                </h2>
-                <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-                  {group.entries.map((entry) => (
-                    <div key={entry.href} className="flex flex-col justify-between border-l-2 border-tangerine pl-6 bg-paper-light p-6 rounded-r-[16px] border-y border-r border-line">
-                      <div>
-                        <h3 className="heading-support text-ink">
-                          <Link href={entry.href} className="hover:text-tangerine transition-colors">
-                            {entry.title}
-                          </Link>
-                        </h3>
-                        <p className="mt-3 body-standard text-ink-muted">{entry.desc}</p>
-                      </div>
-                      <div className="mt-6 pt-4 border-t border-line flex items-center justify-between font-mono text-xs text-ink-muted">
-                        <span>v{entry.version}</span>
-                        <Link href={entry.href} className="font-bold text-tangerine hover:text-ink">
-                          View document →
-                        </Link>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
+    <article className="lp-article">
+      <header className="lp-header">
+        <Link href="/" className="lp-back">← SolveSprint home</Link>
+        <h1>Rules and policies</h1>
+        <p className="lp-summary">Information for students, families and everyone helping run SolveSprint.</p>
+      </header>
+      {groups.map(([name, entries]) => (
+        <section className="lp-group" key={name}>
+          <h2>{name}</h2>
+          <div>
+            {entries.map(([href, title, description]) => (
+              <Link key={href} href={href}>
+                <strong>{title}</strong>
+                <small>{description}</small>
+                <ArrowRight size={20} aria-hidden="true" />
+              </Link>
             ))}
           </div>
-
-          <div className="mt-16 border-t border-line pt-8 body-standard text-ink-muted">
-            For legal inquiries, contact us directly on our{" "}
-            <Link href="/about" className="font-bold text-tangerine underline hover:text-ink">
-              About &amp; Contact Page
-            </Link>{" "}
-            or through the{" "}
-            <Link href="/get-involved" className="font-bold text-tangerine underline hover:text-ink">
-              Get Involved Hub
-            </Link>.
-          </div>
-        </div>
+        </section>
+      ))}
+      <section id="contact" className="lp-contact">
+        <h2>Contact the organizers</h2>
+        <p>Email <a href={"mailto:" + CONTACT_CONFIG.generalEmail}>{CONTACT_CONFIG.generalEmail}</a> with questions about the event or these policies.</p>
+        <p>If someone is in immediate danger, contact local emergency services right away.</p>
       </section>
-    </div>
+    </article>
   );
 }

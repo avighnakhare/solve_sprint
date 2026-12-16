@@ -3,28 +3,28 @@ import { LegalPage, LegalSection, LegalCallout } from "@/components/legal-page";
 import { LEGAL_META } from "@/lib/legal-meta";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | SolveSprint™",
+  title: "Privacy policy | SolveSprint",
   description:
     "Information on how SolveSprint collects, uses, and protects personal data submitted through interest forms for in-person student innovation events.",
 };
 
 const TOC = [
-  { id: "s1", label: "1. Scope & Operating Model" },
-  { id: "s2", label: "2. Information Collected via Interest Forms" },
-  { id: "s3", label: "3. How Information is Used" },
-  { id: "s4", label: "4. Third-Party Forms & Service Providers" },
-  { id: "s5", label: "5. Student & Minor Privacy" },
-  { id: "s6", label: "6. Children Under 13" },
-  { id: "s7", label: "7. Data Retention & Security" },
-  { id: "s8", label: "8. Your Rights & Contact" },
+  { id: "s1", label: "1. How the site works" },
+  { id: "s2", label: "2. What we collect" },
+  { id: "s3", label: "3. How we use your information" },
+  { id: "s4", label: "4. Google Forms" },
+  { id: "s5", label: "5. Student privacy" },
+  { id: "s6", label: "6. Children under 13" },
+  { id: "s7", label: "7. How long we keep data" },
+  { id: "s8", label: "8. Updates and removal" },
 ];
 
 export default function PrivacyPage() {
   return (
     <LegalPage
       eyebrow="Privacy and Trust"
-      title="Privacy Policy"
-      summary="A plain-language description of how SolveSprint collects, uses, and protects personal information submitted through event interest forms for our in-person student innovation competitions."
+      title="Privacy policy"
+      summary="What we collect when you sign up, who can see it and how to ask us to delete it."
       toc={TOC}
       meta={{
         version: LEGAL_META.version,
@@ -40,38 +40,38 @@ export default function PrivacyPage() {
       }}
     >
       <LegalCallout variant="warning">
-        This document is a counsel-review draft reflecting SolveSprint&apos;s model as an informational website collecting interest for in-person events. Qualified legal review must be completed prior to hosting production events or collecting participant registration data.
+        This policy is a draft. Legal review is required before SolveSprint collects registration data or holds an event.
       </LegalCallout>
 
-      <LegalSection id="s1" number={1} title="Scope & Operating Model">
+      <LegalSection id="s1" number={1} title="How the site works">
         <p>
-          This Privacy Policy applies to visitors of the SolveSprint website and individuals who submit interest or registration forms for SolveSprint in-person student innovation competitions.
+          This policy covers everyone who visits the site or fills out an interest or registration form.
         </p>
         <p>
-          SolveSprint operates as an informational platform supporting in-person student events. SolveSprint does not maintain public online user accounts, online student profile dashboards, online challenge submissions, or online judging scoring portals.
+          This website provides information about in-person events. There are no public accounts or student dashboards. Students submit work and judges score it outside this website.
         </p>
       </LegalSection>
 
-      <LegalSection id="s2" number={2} title="Information Collected via Interest Forms">
-        <p>SolveSprint collects information submitted voluntarily through our role-based interest forms (including student, organization, volunteer, and coordinator forms):</p>
+      <LegalSection id="s2" number={2} title="What we collect">
+        <p>What you choose to share depends on which interest form you fill out. The website also records technical details.</p>
         <ul>
           <li>
-            <strong>Student Interest Data:</strong> Student full name, email address, grade level, high school name, city/state, and challenge interest categories.
+            <strong>Students:</strong> Full name, email address, grade level, high school name, city/state, and challenge interest categories.
           </li>
           <li>
-            <strong>Organization Proposal Data:</strong> Contact name, title, organizational email address, organization name and type, and proposed challenge descriptions.
+            <strong>Organizations:</strong> Contact name, title, organizational email address, organization name and type, and proposed challenge descriptions.
           </li>
           <li>
-            <strong>Volunteer & Coordinator Data:</strong> Name, contact email, availability, preferred volunteer roles, and outreach/event experience.
+            <strong>Volunteers and coordinators:</strong> Name, contact email, availability, preferred volunteer roles, and outreach/event experience.
           </li>
           <li>
-            <strong>Technical & Access Data:</strong> Basic web server request headers, IP address for security logging, and standard HTTPS session metadata.
+            <strong>Website visits:</strong> Basic web server request headers, IP address for security logging, and standard HTTPS session metadata.
           </li>
         </ul>
       </LegalSection>
 
-      <LegalSection id="s3" number={3} title="How Information is Used">
-        <p>Information submitted through interest forms is used strictly to:</p>
+      <LegalSection id="s3" number={3} title="How we use your information">
+        <p>We use interest form responses only for these purposes.</p>
         <ul>
           <li>contact students, organizations, and volunteers with event announcements and registration updates;</li>
           <li>evaluate and prepare challenge prompts with host organizations;</li>
@@ -83,7 +83,7 @@ export default function PrivacyPage() {
         </p>
       </LegalSection>
 
-      <LegalSection id="s4" number={4} title="Third-Party Forms & Service Providers">
+      <LegalSection id="s4" number={4} title="Google Forms">
         <p>
           Interest and registration forms offered on SolveSprint may be hosted via Google Forms (operated by Google LLC). When you submit information through an embedded or linked Google Form:
         </p>
@@ -93,31 +93,30 @@ export default function PrivacyPage() {
         </ul>
       </LegalSection>
 
-      <LegalSection id="s5" number={5} title="Student & Minor Privacy">
+      <LegalSection id="s5" number={5} title="Student privacy">
         <p>
-          High school student safety and privacy are paramount. Student contact details submitted through interest forms are kept private and are accessible only to authorized event organizers.
+          Only authorized event organizers can see student contact details from interest forms.
         </p>
         <p>
           Any public recognition, photograph, or video recording of a minor student participating in an in-person SolveSprint event requires prior explicit parental or guardian media consent.
         </p>
       </LegalSection>
 
-      <LegalSection id="s6" number={6} title="Children Under 13">
+      <LegalSection id="s6" number={6} title="Children under 13">
         <p>
           SolveSprint in-person events are intended for high school students (ages 13–18). SolveSprint does not knowingly collect personal information from children under the age of 13.
         </p>
       </LegalSection>
 
-      <LegalSection id="s7" number={7} title="Data Retention & Security">
+      <LegalSection id="s7" number={7} title="How long we keep data">
         <p>
           Form responses and contact inquiry emails are retained only as long as necessary to coordinate upcoming in-person events and fulfill administrative requirements. Participants may request deletion of their contact information at any time.
         </p>
       </LegalSection>
 
-      <LegalSection id="s8" number={8} title="Your Rights & Contact">
+      <LegalSection id="s8" number={8} title="Updates and removal">
         <p>
-          To update your contact information or request removal from event notifications, contact our co-founders via our{" "}
-          <a href="/get-involved">Get Involved page</a> or by emailing our team.
+          To update or delete your contact information or stop receiving event emails, <a href="/legal#contact">contact the organizers</a>.
         </p>
       </LegalSection>
     </LegalPage>

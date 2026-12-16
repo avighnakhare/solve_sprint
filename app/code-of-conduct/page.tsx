@@ -3,30 +3,30 @@ import { LegalPage, LegalSection, LegalCallout } from "@/components/legal-page";
 import { LEGAL_META } from "@/lib/legal-meta";
 
 export const metadata: Metadata = {
-  title: "Code of Conduct & Youth Safety | SolveSprint",
+  title: "Code of conduct and youth safety | SolveSprint",
   description:
     "Expected behavior, prohibited conduct, youth safety standards, and how to report concerns on SolveSprint.",
 };
 
 const TOC = [
-  { id: "s1", label: "1. Purpose" },
-  { id: "s2", label: "2. Who this applies to" },
+  { id: "s1", label: "1. Why we have a code" },
+  { id: "s2", label: "2. Who it covers" },
   { id: "s3", label: "3. Expected behavior" },
   { id: "s4", label: "4. Prohibited conduct" },
-  { id: "s5", label: "5. Youth safety standards" },
-  { id: "s6", label: "6. Adult conduct requirements" },
+  { id: "s5", label: "5. Student safety" },
+  { id: "s6", label: "6. Rules for adults" },
   { id: "s7", label: "7. Content standards" },
-  { id: "s8", label: "8. Reporting" },
+  { id: "s8", label: "8. Report a concern" },
   { id: "s9", label: "9. Enforcement" },
-  { id: "s10", label: "10. Contact" },
+  { id: "s10", label: "10. Contacts" },
 ];
 
 export default function CodeOfConductPage() {
   return (
     <LegalPage
       eyebrow="Community Standards"
-      title="Code of Conduct & Youth Safety"
-      summary="SolveSprint is committed to providing a safe, respectful, and inclusive environment for high-school innovators, host organizations, judges, and administrators. This document sets the standards everyone must follow."
+      title="Code of conduct and youth safety"
+      summary="How to treat other participants, protect students and report a concern."
       toc={TOC}
       meta={{
         version: LEGAL_META.version,
@@ -34,27 +34,23 @@ export default function CodeOfConductPage() {
         lastUpdated: LEGAL_META.lastUpdated,
         contact: LEGAL_META.safetyContact,
         relatedLinks: [
-          { href: "/rules", label: "League Rules" },
+          { href: "/rules", label: "Event rules" },
           { href: "/terms", label: "Terms of Use" },
           { href: "/legal", label: "Legal & Safety" },
         ],
       }}
     >
       <LegalCallout variant="warning">
-        This document is a counsel-review draft. It must not be published unchanged. All bracketed placeholders must be replaced before real student data or entries are accepted.
+        This draft still needs legal review and revisions before final publication. All placeholders must be resolved before accepting student data or entries.
       </LegalCallout>
 
-      <LegalSection id="s1" number={1} title="Purpose">
+      <LegalSection id="s1" number={1} title="Why we have a code">
         <p>
-          SolveSprint brings together students, organizations, and adult
-          professionals. Because many participants are minors, a clear and
-          enforced code of conduct is essential. This document defines the
-          standards of behavior that protect everyone and make the league a fair,
-          productive, and safe place to compete and collaborate.
+          Students work with adults from local businesses, schools and SolveSprint. These rules set boundaries for those interactions and explain what to do when someone crosses a line.
         </p>
       </LegalSection>
 
-      <LegalSection id="s2" number={2} title="Who this applies to">
+      <LegalSection id="s2" number={2} title="Who it covers">
         <p>
           This Code of Conduct applies to all participants, including:
         </p>
@@ -79,7 +75,7 @@ export default function CodeOfConductPage() {
           <li>treat all participants with respect, professionalism, and courtesy;</li>
           <li>communicate constructively, even in disagreement;</li>
           <li>submit original work and accurately disclose outside help and AI use;</li>
-          <li>follow all League Rules and applicable Challenge Rules;</li>
+          <li>follow the <a href="/rules">event rules</a> and the rules for each challenge;</li>
           <li>protect the privacy of other participants;</li>
           <li>report safety concerns rather than ignore them; and</li>
           <li>cooperate reasonably with SolveSprint moderation and safety reviews.</li>
@@ -101,10 +97,9 @@ export default function CodeOfConductPage() {
         </ul>
       </LegalSection>
 
-      <LegalSection id="s5" number={5} title="Youth safety standards">
+      <LegalSection id="s5" number={5} title="Student safety">
         <p>
-          Because most students are minors, SolveSprint enforces specific safety
-          standards:
+          These safeguards apply when working with students under 18:
         </p>
         <ul>
           <li>
@@ -135,11 +130,9 @@ export default function CodeOfConductPage() {
         </ul>
       </LegalSection>
 
-      <LegalSection id="s6" number={6} title="Adult conduct requirements">
+      <LegalSection id="s6" number={6} title="Rules for adults">
         <p>
-          Adults in all roles — hosts, judges, mentors, advisors, and
-          administrators — bear a heightened responsibility when interacting
-          with minor students. Adults must:
+          All adults, including hosts, judges, mentors, advisors and administrators, must:
         </p>
         <ul>
           <li>include a parent, guardian, teacher, or SolveSprint moderator when direct communication with a minor is genuinely necessary;</li>
@@ -167,10 +160,9 @@ export default function CodeOfConductPage() {
         </p>
       </LegalSection>
 
-      <LegalSection id="s8" number={8} title="Reporting">
+      <LegalSection id="s8" number={8} title="Report a concern">
         <p>
-          Report Code of Conduct violations, safety concerns, or suspected
-          prohibited conduct to{" "}
+          Report violations, suspected misconduct or safety concerns to{" "}
           {LEGAL_META.safetyContact ? (
             <a href={`mailto:${LEGAL_META.safetyContact}`}>{LEGAL_META.safetyContact}</a>
           ) : (
@@ -210,7 +202,7 @@ export default function CodeOfConductPage() {
         </p>
       </LegalSection>
 
-      <LegalSection id="s10" number={10} title="Contact">
+      <LegalSection id="s10" number={10} title="Contacts">
         <p>
           Safety and conduct concerns:{" "}
           {LEGAL_META.safetyContact ? (
