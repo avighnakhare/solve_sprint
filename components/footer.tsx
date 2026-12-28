@@ -7,7 +7,7 @@ export function Footer() {
     <div className="footer-main">
       <div className="footer-intro">
         <SiteBrand />
-        <p>A free business competition for high school students in Raleigh.</p>
+        <p>A free business competition for students in grades 6 to 12 in Raleigh.</p>
         <span className="footer-campus-label">NC State University, Raleigh, North Carolina</span>
       </div>
       <div><p className="eyebrow">Explore</p><nav aria-label="Footer navigation">

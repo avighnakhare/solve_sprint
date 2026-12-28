@@ -37,3 +37,23 @@ test("the sharing card and touch icon are the intended PNG dimensions", () => {
     assert.equal(png.readUInt32BE(20), height);
   }
 });
+
+test("Raleigh registration includes middle school and explains who signs up under 13", () => {
+  for (const path of ["app/rules/page.tsx", "app/terms/page.tsx", "components/home/EventFAQ.tsx", "lib/site-config.ts"]) {
+    const source = readFileSync(new URL("../" + path, import.meta.url), "utf8");
+    assert.match(source, /grades 6 to 12/i, path);
+    assert.match(source, /under 13/i, path);
+    assert.match(source, /parent or guardian/i, path);
+    assert.doesNotMatch(source, /grades 9 to 12|high school students/i, path);
+  }
+});
+
+test("the landing page uses the local race illustration and keeps the section links", () => {
+  const page = readFileSync(new URL("../app/page.tsx", import.meta.url), "utf8");
+  assert.match(page, /brand\/sprinter\.svg/);
+  assert.doesNotMatch(page, /raleigh-garden/);
+  assert.doesNotMatch(asset("brand/sprinter.svg").toString(), /<script|<image/);
+  for (const anchor of ["experience", "people", "businesses", "get-involved"]) {
+    assert.ok(page.includes('id="' + anchor + '"'), anchor);
+  }
+});

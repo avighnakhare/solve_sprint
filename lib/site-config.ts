@@ -4,14 +4,14 @@ const registration = process.env.NEXT_PUBLIC_REGISTRATION_URL?.trim() ??
 const form = process.env.NEXT_PUBLIC_STUDENT_FORM_URL?.trim();
 // The legacy fall survey cannot accept January registrations.
 const interest = form?.includes("rwwLtgW6pSrJAxuHA") ? undefined : form;
-const contact = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "avighna.khare1@gmail.com";
+const contact = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "joinsolvesprint@gmail.com";
 export const SITE_URL = process.env.NEXT_PUBLIC_APP_URL || "https://solve-sprint-ncsu.vercel.app";
 export const STUDENT_ACTION = {
   label: registration ? "Register free" : interest ? "Join the interest list" : "Join by email",
   url: registration || interest ||
     `mailto:${contact}?subject=SolveSprint%202027%20interest&body=Please%20email%20me%20when%20student%20registration%20opens.%20Thank%20you!`,
   note: registration
-    ? "Each student fills out a separate form, even if you're on a team."
+    ? "One form per student. A parent or guardian must register students under 13 using the adult's email."
     : interest ? "Join the list for registration updates. This doesn't reserve a seat."
       : "Send the email to join the interest list. Registration opens later.",
 };
@@ -30,8 +30,8 @@ export const EVENT_CONFIG = {
   admission: "Free",
   hours: "10:00 AM to 4:45 PM",
   shortTitle: "SolveSprint 2027",
-  headline: "A business competition for high school students",
-  description: `Compete in teams of 2 to 4 at NC State in Raleigh on ${date}. Tackle three local business challenges. Admission and lunch are free.`,
+  headline: "A business competition for grades 6 to 12",
+  description: `Students in grades 6 to 12 compete at NC State in Raleigh on ${date}. Tackle three local business challenges. Admission and lunch are free.`,
   dateAndVenueStatus: `${date} at ${venue}`,
   statusNote: STUDENT_ACTION.note,
 };
@@ -87,8 +87,8 @@ export const FORM_CONFIGS: Record<FormRole, FormConfig> = {
     url: STUDENT_ACTION.url,
     description:
       STUDENT_ACTION.note,
-    commitment: "In-person event day + team prep",
-    whoItIsFor: "High school students interested in hands-on problem solving, teamwork, and pitch feedback",
+    commitment: "One Saturday in Raleigh",
+    whoItIsFor: "Students in grades 6 to 12",
     privacyNote: "We use student details to coordinate participation and send event updates.",
   },
   volunteer: {

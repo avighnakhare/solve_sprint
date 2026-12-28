@@ -30,7 +30,7 @@ export default function TermsPage() {
       meta={{
         version: LEGAL_META.version,
         effectiveDate: LEGAL_META.effectiveDate,
-        lastUpdated: LEGAL_META.lastUpdated,
+        lastUpdated: "December 28, 2026",
         contact: LEGAL_META.legalContact,
         jurisdiction: LEGAL_META.jurisdiction,
         relatedLinks: [
@@ -50,19 +50,19 @@ export default function TermsPage() {
           By accessing or using the SolveSprint website, submitting an interest form, or registering for an in-person event, you agree to these Terms of Use.
         </p>
         <p>
-          SolveSprint provides event information, challenge details, and interest registration pathways for in-person high school student problem-solving competitions. SolveSprint does not operate an online SaaS competition dashboard or online user account creation service.
+          This site provides event details and links to registration for an in-person student business competition. You do not need a SolveSprint account.
         </p>
       </LegalSection>
 
       <LegalSection id="s2" number={2} title="Eligibility">
         <p>
-          Student event participation is intended for enrolled high school students (ages 13–18). Minors must obtain parent or guardian permission prior to participating in an in-person event.
+          Students in grades 6 to 12 may participate. For students under 13, a parent or guardian must complete registration using the adult&apos;s email. Minors must obtain parent or guardian permission prior to participating in an in-person event.
         </p>
       </LegalSection>
 
       <LegalSection id="s3" number={3} title="In-Person Event Participation">
         <p>
-          Event details published on this website—including dates, venues, schedules, host organizations, and prompt categories—are subject to final confirmation. Submitting an interest form registers your interest but does not guarantee event seat confirmation until official registration is finalized.
+          The event schedule and location details may change. Submitting a form does not guarantee a seat. Wait for an email from the organizers confirming your spot.
         </p>
       </LegalSection>
 

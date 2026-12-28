@@ -29,7 +29,7 @@ export default function PrivacyPage() {
       meta={{
         version: LEGAL_META.version,
         effectiveDate: LEGAL_META.effectiveDate,
-        lastUpdated: LEGAL_META.lastUpdated,
+        lastUpdated: "December 28, 2026",
         contact: LEGAL_META.privacyContact,
         relatedLinks: [
           { href: "/cookie-policy", label: "Cookie Policy" },
@@ -53,10 +53,10 @@ export default function PrivacyPage() {
       </LegalSection>
 
       <LegalSection id="s2" number={2} title="What we collect">
-        <p>What you choose to share depends on which interest form you fill out. The website also records technical details.</p>
+        <p>What you share depends on the form you fill out. The website also records technical details.</p>
         <ul>
           <li>
-            <strong>Students:</strong> Full name, email address, grade level, high school name, city/state, and challenge interest categories.
+            <strong>Students:</strong> The registration form asks for the student&apos;s full name, school, grade, contact email, laptop availability, how they heard about SolveSprint, questions for the organizers and registration acknowledgments. For students under 13, the contact email must belong to the parent or guardian.
           </li>
           <li>
             <strong>Organizations:</strong> Contact name, title, organizational email address, organization name and type, and proposed challenge descriptions.
@@ -71,7 +71,7 @@ export default function PrivacyPage() {
       </LegalSection>
 
       <LegalSection id="s3" number={3} title="How we use your information">
-        <p>We use interest form responses only for these purposes.</p>
+        <p>We use form responses only for these purposes.</p>
         <ul>
           <li>contact students, organizations, and volunteers with event announcements and registration updates;</li>
           <li>evaluate and prepare challenge prompts with host organizations;</li>
@@ -95,7 +95,7 @@ export default function PrivacyPage() {
 
       <LegalSection id="s5" number={5} title="Student privacy">
         <p>
-          Only authorized event organizers can see student contact details from interest forms.
+          Only authorized event organizers can see student contact details from registration and interest forms.
         </p>
         <p>
           Any public recognition, photograph, or video recording of a minor student participating in an in-person SolveSprint event requires prior explicit parental or guardian media consent.
@@ -104,7 +104,7 @@ export default function PrivacyPage() {
 
       <LegalSection id="s6" number={6} title="Children under 13">
         <p>
-          SolveSprint in-person events are intended for high school students (ages 13–18). SolveSprint does not knowingly collect personal information from children under the age of 13.
+          Students in grades 6 to 12 can attend. Children under 13 should not submit personal information themselves. A parent or guardian must complete the form on their behalf using the adult&apos;s email. We use that address to contact the adult about participation.
         </p>
       </LegalSection>
 

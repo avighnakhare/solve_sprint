@@ -30,17 +30,17 @@ export default function GuardianConsentPage() {
       meta={{
         version: LEGAL_META.version,
         effectiveDate: LEGAL_META.effectiveDate,
-        lastUpdated: LEGAL_META.lastUpdated,
+        lastUpdated: "December 28, 2026",
         contact: LEGAL_META.privacyContact,
         relatedLinks: [
           { href: "/privacy", label: "Privacy Policy" },
-          { href: "/rules", label: "League Rules" },
+          { href: "/rules", label: "Event rules" },
           { href: "/terms", label: "Terms of Use" },
         ],
       }}
     >
       <LegalCallout variant="warning">
-        This document is a counsel-review draft. It must not be published unchanged. All bracketed placeholders must be replaced, the guardian approval process must be fully operational, and qualified legal review must be completed before real student data or entries are accepted.
+        This draft is pending legal review. The guardian approval process still needs to be verified. This page does not grant permission to attend.
       </LegalCallout>
 
       <LegalSection id="s1" number={1} title="Who needs guardian approval">
@@ -59,84 +59,21 @@ export default function GuardianConsentPage() {
           but must still satisfy all age and eligibility requirements.
         </p>
         <p>
-          Children under 13 may not create an account or provide personal
-          information to SolveSprint under any circumstances.
+          A parent or guardian must register children under 13. Children under 13 must not submit the form themselves.
         </p>
       </LegalSection>
 
       <LegalSection id="s2" number={2} title="What consent covers">
-        <p>
-          Guardian approval for a student under 18 covers participation in
-          SolveSprint challenges, including:
-        </p>
-        <ul>
-          <li>account creation and profile maintenance;</li>
-          <li>joining and collaborating with a team;</li>
-          <li>uploading and submitting challenge work;</li>
-          <li>receiving evaluation and feedback from judges and hosts;</li>
-          <li>receiving recognition, awards, and non-cash prizes; and</li>
-          <li>
-            communications through SolveSprint&apos;s moderated channels.
-          </li>
-        </ul>
-        <p>
-          Guardian approval for participation does <strong>not</strong>{" "}
-          automatically authorize public display of the student&apos;s name,
-          image, school, work, or quotations. Public publicity requires a
-          separate, explicit, opt-in permission. See Section 5.
-        </p>
-        <p>
-          Guardian approval does not cover physical events, travel, internships,
-          or direct mentoring relationships outside the platform. These require
-          separate agreements, screening, and safety review.
-        </p>
+        <p>For the Raleigh event, permission to participate covers joining a team, completing challenges and receiving judges&apos; feedback. Follow the in-person permission instructions sent by the organizers. Separate permission is required for publicity as described in section 5.</p>
       </LegalSection>
 
       <LegalSection id="s3" number={3} title="How approval is obtained">
-        <p>
-          SolveSprint uses a double-opt-in process for guardian approval:
-        </p>
-        <ul>
-          <li>
-            When a student under 18 registers, they provide a guardian&apos;s
-            email address and their relationship to that guardian.
-          </li>
-          <li>
-            SolveSprint sends a verification message to the guardian&apos;s
-            email address containing a description of SolveSprint, a link to
-            these policies, and a unique approval link.
-          </li>
-          <li>
-            The guardian must affirmatively click the approval link and confirm
-            their relationship and identity.
-          </li>
-          <li>
-            Only after guardian approval is the student&apos;s account fully
-            activated for team participation and submissions.
-          </li>
-        </ul>
-        <p>
-          SolveSprint does not rely solely on the student&apos;s self-report
-          that a guardian has given permission.
-        </p>
+        <p>Register each student separately. A parent or guardian must complete the form for a student under 13 and use the adult&apos;s email address.</p>
+        <p>Submitting the form does not give permission to attend. The organizers will email participation requirements. Students under 18 need parent or guardian permission before taking part.</p>
       </LegalSection>
 
       <LegalSection id="s4" number={4} title="Consent records">
-        <p>
-          For each approved minor participant, SolveSprint records:
-        </p>
-        <ul>
-          <li>the guardian&apos;s email address;</li>
-          <li>the guardian&apos;s stated relationship to the student;</li>
-          <li>the exact version and text of the consent presented;</li>
-          <li>the server timestamp when approval was given; and</li>
-          <li>the IP address or other identity signal available at approval time.</li>
-        </ul>
-        <p>
-          Consent records are retained for the duration of the student&apos;s
-          account and for a reasonable period after account closure, as required
-          for legal compliance, challenge integrity, and dispute resolution.
-        </p>
+        <p>Contact the organizers to check a student&apos;s permission status or correct registration details.</p>
       </LegalSection>
 
       <LegalSection id="s5" number={5} title="Publicity and opt-in permissions">
@@ -183,8 +120,7 @@ export default function GuardianConsentPage() {
         </p>
         <p>
           If a student turns 18 while participating, guardian approval is no
-          longer required for ongoing participation. The student may continue
-          using their existing account.
+          longer required for ongoing participation.
         </p>
       </LegalSection>
 
@@ -195,7 +131,7 @@ export default function GuardianConsentPage() {
         <ul>
           <li>access to a description of the personal information SolveSprint holds about their minor child;</li>
           <li>correction of inaccurate information;</li>
-          <li>deletion of the student&apos;s account and personal information, subject to retention required for legal compliance and challenge integrity; and</li>
+          <li>deletion of the student&apos;s personal information, subject to retention required for legal compliance and challenge integrity; and</li>
           <li>a copy of the consent record.</li>
         </ul>
         <p>
@@ -211,23 +147,7 @@ export default function GuardianConsentPage() {
       </LegalSection>
 
       <LegalSection id="s8" number={8} title="Children under 13">
-        <p>
-          SolveSprint does not knowingly collect personal information from
-          children under 13. If SolveSprint discovers that a child under 13 has
-          created an account, the account will be immediately deactivated and
-          the associated personal information deleted, except for limited
-          records needed to prevent future registration.
-        </p>
-        <p>
-          If you believe a child under 13 has created a SolveSprint account,
-          please contact{" "}
-          {LEGAL_META.privacyContact ? (
-            <a href={`mailto:${LEGAL_META.privacyContact}`}>{LEGAL_META.privacyContact}</a>
-          ) : (
-            <a href="/legal#contact">SolveSprint</a>
-          )}
-          {" "}immediately.
-        </p>
+        <p>Students under 13 in grades 6 and up can participate. A parent or guardian must provide registration information on their behalf. Please <a href="/legal#contact">contact the organizers</a> if a child under 13 submitted their own information.</p>
       </LegalSection>
 
       <LegalSection id="s9" number={9} title="Contacts">

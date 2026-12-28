@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 610 530" fill="none" stroke="#251e1b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+  <title>A smiling stopwatch in racing shoes</title>
+  <defs>
+    <path id="spark" d="M0-28Q4-3 21 0Q3 3 0 28Q-4 3-21 0Q-3-4 0-28Z"/>
+    <path id="tick" d="M0-102v11"/>
+    <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.7" stroke="none" fill="#251e1b"/></pattern>
+  </defs>
+  <!-- Track marks -->
+  <ellipse cx="302" cy="487" rx="173" ry="12" stroke="none" fill="#251e1b"/>
+  <path d="M66 486h40m326 13h69M75 177h102m-63-19h78M40 197h26m18 0h80M120 338h60m-25 16h56" stroke-width="4"/>
+  <g fill="#ffbd22" stroke-width="4.5">
+    <use href="#spark" transform="translate(119 89) rotate(-11) scale(1.15)"/>
+    <use href="#spark" transform="translate(525 303) rotate(9) scale(.86)"/>
+    <use href="#spark" transform="translate(468 62) rotate(12) scale(.62)" fill="#d73725"/>
+  </g>
+  <path d="m522 89 29-25m-15 45 35-10M184 62l-14-23m32 16 1-22" stroke="#c93222" stroke-width="7"/>
+  <!-- Arms and legs -->
+  <g stroke-width="28">
+    <path d="M204 216Q132 172 95 235M395 237Q473 294 498 189"/>
+    <path d="M270 322Q226 451 122 389M336 321Q386 290 436 392"/>
+  </g>
+  <g stroke="#fff9e8" stroke-width="3.5"><path d="M129 216q13-8 29-6m74 166q7-9 12-19m175 14-12-16m61-115 9-9"/></g>
+  <!-- Back shoe -->
+  <g transform="rotate(23 109 385)">
+    <path fill="#fff9e8" d="M104 357h47v44h-46z"/>
+    <path stroke="#ce3925" stroke-width="5" d="M132 359v40m8-40v40"/>
+    <path fill="#cd3924" d="M54 336q15-8 54 10 14 7 9 19-16 24 14 38 11 4 3 19l-9 9q9 36-29 42-43 7-46-26Z"/>
+    <path fill="#fff9e8" d="M50 429q47-14 75 3 15 43-39 42l-36-10Z"/>
+    <path fill="#fff9e8" d="M59 333q8 62 6 113 0 21 20 28-38 6-40-28l-2-105q3-14 16-8Z"/>
+    <path d="M118 391h-16m21 13-19 2m24 10-20 3" stroke-width="5"/>
+    <path d="m81 363 11 26" stroke="#fff9e8" stroke-width="7"/>
+  </g>
+  <!-- Front shoe -->
+  <g transform="rotate(-25 445 400)">
+    <path fill="#fff9e8" d="M410 347h46v54h-46z"/>
+    <path stroke="#c93222" stroke-width="5" d="M411 357h44m-44 9h44"/>
+    <path fill="#d93c27" d="M394 387q0-14 12-12 33 9 52-7 9-7 19 8l13 22q15 11 42 9 41 0 41 42H400q-16-13-6-62Z"/>
+    <path fill="#fff9e8" d="M514 446q4-33 25-39 31-6 35 38Z"/>
+    <path fill="#fff9e8" d="M394 438q122 9 180 0 8 0 6 12-3 18-71 16l-112-3q-10-1-10-14 0-11 7-11Z"/>
+    <path d="m477 378-17 10m25 2-18 11m27-1-17 11" stroke-width="5"/>
+    <circle cx="426" cy="410" r="15" fill="#ffbc23" stroke-width="4"/>
+    <path d="M417 410h17m-6-6 7 6-7 6" stroke-width="3.5"/>
+  </g>
+  <!-- Crown, winding button and case -->
+  <g transform="translate(287 211) rotate(14)">
+    <path d="M-38-134v-17a38 38 0 0 1 76 0v20" stroke-width="14"/>
+    <path fill="#ffbd22" d="M-16-163h32v38h-32z"/>
+    <rect x="-34" y="-178" width="68" height="24" rx="7" fill="#db412a"/>
+    <path d="M-21-176v13m10-13v13m10-13v13m10-13v13m10-13v13" stroke-width="3"/>
+    <g transform="rotate(-47)">
+      <path d="M-13-153h26v25h-26z" fill="#fff9e8"/>
+      <rect x="-22" y="-162" width="44" height="19" rx="6" fill="#ffbd22"/>
+    </g>
+    <circle cx="-12" cy="7" r="137" fill="#df7020"/>
+    <circle cx="-12" cy="7" r="134" fill="url(#dots)" stroke="none"/>
+    <circle r="137" fill="#ffbd22"/>
+    <path d="M-106-68q24-38 72-52m13-3 6-1" stroke="#fff5ca" stroke-width="7"/>
+    <circle r="113" fill="#fff9e8"/>
+    <g stroke-width="5">
+      <use href="#tick" transform="rotate(0)"/>
+      <use href="#tick" transform="rotate(30)"/>
+      <use href="#tick" transform="rotate(60)"/>
+      <use href="#tick" transform="rotate(90)"/>
+      <use href="#tick" transform="rotate(120)"/>
+      <use href="#tick" transform="rotate(150)"/>
+      <use href="#tick" transform="rotate(180)"/>
+      <use href="#tick" transform="rotate(210)"/>
+      <use href="#tick" transform="rotate(240)"/>
+      <use href="#tick" transform="rotate(270)"/>
+      <use href="#tick" transform="rotate(300)"/>
+      <use href="#tick" transform="rotate(330)"/>
+    </g>
+    <g transform="translate(13 2) rotate(-21)">
+      <g fill="#251e1b">
+        <ellipse cx="-23" cy="-12" rx="10" ry="23"/>
+        <ellipse cx="35" cy="-12" rx="10" ry="23"/>
+      </g>
+      <path d="M-41-45q7-12 23-10m38 0q12-6 22 3" stroke-width="6"/>
+      <path d="M-44 19q40 32 94 1-2 48-45 48-34 0-49-49Z" fill="#251e1b"/>
+      <path d="M-19 56Q10 36 32 55 8 78-19 56Z" fill="#ff7459" stroke-width="3"/>
+      <path d="M-52 24q0-9 12-12m84 3q9 0 12 10" stroke-width="5"/>
+      <path stroke="#ef7951" stroke-width="4" d="M-62 3l-6 9m16-10-5 7m118-3-4 7m14-5-4 6"/>
+    </g>
+  </g>
+  <!-- Gloves -->
+  <g fill="#fff9e8">
+    <g transform="translate(-7 -32)"><path d="M78 267q-10-6-3-16 16-17 50 5 13 10 1 23Z"/>
+    <path d="M81 261q-31 2-33 31-6 26 14 26 8 14 24 6 18 6 24-13 15 3 19-13 4-23-16-29Z"/>
+    <path d="M62 318q-4-9 2-19m21 24q-6-8 0-19m25 7q-16-6-6-21l-14-3" stroke-width="4.5"/>
+    </g><g transform="rotate(16 500 175)">
+      <path d="M467 183q2-13 14-9h47q16 10 1 23-14 10-53 0-12-3-9-14Z"/>
+      <path d="M480 180q-20-13-23-36-1-13 12-17 0-20 20-20 12-17 29-2 25-3 26 18 17 13 1 29l-19 30q-21 7-46-2Z"/>
+      <path d="m469 127 29 4q23 4 9 19-6 6-24 0m6-43-4 16m33-18-9 18m35 0-14 17m-22 10q10 1 12 10" stroke-width="5"/>
+    </g>
+  </g>
+</svg>

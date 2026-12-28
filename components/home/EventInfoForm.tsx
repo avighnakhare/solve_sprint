@@ -21,7 +21,7 @@ export function EventInfoForm({ initialRole = "student" }: { initialRole?: FormR
 
   return <section id="get-involved" className="interest-section section-space" aria-labelledby="interest-heading">
     <div className="site-container interest-layout">
-      <div className="interest-intro"><span className="eyebrow">04 / Get involved</span>
+      <div className="interest-intro"><span className="eyebrow">Get involved</span>
         <h2 id="interest-heading" className="section-title">Join us on<br />January 30.</h2>
         <p>Register as a student, volunteer for the day or ask about bringing a business challenge to a future event.</p>
         <a className="text-link" href={`mailto:${CONTACT_CONFIG.generalEmail}`}>Have a question? Say hello <span aria-hidden="true">↗</span></a>
@@ -42,11 +42,11 @@ export function EventInfoForm({ initialRole = "student" }: { initialRole?: FormR
             }}>{item.label}</button>)}
         </div>
         <div role="tabpanel" tabIndex={0} id={`${id}-panel`} aria-labelledby={`${id}-tab-${selected}`} className="audience-panel">
-          <span className="eyebrow">{audience.role === "student" ? "For high school students" : audience.role === "organization" ? "For local businesses" : "For mentors & helping hands"}</span>
+          <span className="eyebrow">{audience.role === "student" ? "For grades 6 to 12" : audience.role === "organization" ? "For local businesses" : "For mentors & helping hands"}</span>
           <h3>{audience.title}</h3><p>{audience.description}</p>
           <a className="button" href={url} target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer" : undefined}>{audience.action}<span aria-hidden="true">↗</span><span className="sr-only">{external ? " (opens in a new tab)" : " (opens your email app)"}</span></a>
           <p className="interest-disclosure">{audience.role === "student" ? STUDENT_ACTION.note : audience.role === "volunteer" ? "Opens in Google Forms. Roles and availability will be confirmed by the organizers." : "Opens your email app. Ask about future competitions."}</p>
-          <div className="interest-privacy"><span>We use your details to coordinate SolveSprint.</span><Link href="/legal/privacy">Privacy policy ↗</Link></div>
+          <div className="interest-privacy"><span>We use your details to coordinate SolveSprint.</span><Link href="/privacy">Privacy policy ↗</Link></div>
         </div>
       </div>
     </div>

@@ -31,7 +31,7 @@ export default function RulesPage() {
       meta={{
         version: LEGAL_META.version,
         effectiveDate: LEGAL_META.effectiveDate,
-        lastUpdated: LEGAL_META.lastUpdated,
+        lastUpdated: "December 28, 2026",
         contact: LEGAL_META.legalContact,
         relatedLinks: [
           { href: "/terms", label: "Terms of Use" },
@@ -44,11 +44,11 @@ export default function RulesPage() {
       <LegalCallout>Each business may add criteria to its challenge. Read the brief before you start each round.</LegalCallout>
 
       <LegalSection id="s1" number={1} title="Free entry">
-        <p>High school teams compete on skill. You don&apos;t have to pay or buy anything to compete or receive recognition.</p>
+        <p>Teams compete on skill. You don&apos;t have to pay or buy anything to compete or receive recognition.</p>
       </LegalSection>
 
       <LegalSection id="s2" number={2} title="Who can compete">
-        <p>You must be enrolled in grades 9 to 12 and be 13 to 18 years old. If you&apos;re under 18, you need permission from a parent or legal guardian to attend.</p>
+        <p>Students in grades 6 to 12 can compete. If you&apos;re under 13, a parent or guardian must register you using their own email address. If you&apos;re under 18, you need permission from a parent or legal guardian to attend.</p>
       </LegalSection>
 
       <LegalSection id="s3" number={3} title="Joining a team">
