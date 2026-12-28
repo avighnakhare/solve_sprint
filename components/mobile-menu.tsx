@@ -41,7 +41,7 @@ export function MobileMenu() {
         <Link key={href} href={pathname === "/" ? href.slice(1) : href} onClick={() => setIsOpen(false)}>
           {label}<span aria-hidden="true">↗</span>
         </Link>)}
-      <Link href="/events" onClick={() => setIsOpen(false)}>Event details<span aria-hidden="true">↗</span></Link>
+      <Link href="/#practice" onClick={() => setIsOpen(false)}>Try a challenge<span aria-hidden="true">↗</span></Link>
       <Link href="/get-involved" onClick={() => setIsOpen(false)}>Get involved<span aria-hidden="true">↗</span></Link>
     </nav>}
   </div>;

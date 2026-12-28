@@ -48,12 +48,27 @@ test("Raleigh registration includes middle school and explains who signs up unde
   }
 });
 
-test("the landing page uses the local race illustration and keeps the section links", () => {
+test("the landing page uses credited campus photography and keeps the section links", () => {
   const page = readFileSync(new URL("../app/page.tsx", import.meta.url), "utf8");
-  assert.match(page, /brand\/sprinter\.svg/);
-  assert.doesNotMatch(page, /raleigh-garden/);
-  assert.doesNotMatch(asset("brand/sprinter.svg").toString(), /<script|<image/);
+  for (const name of ["students-collaborating.webp", "entrepreneurship-garage.webp"]) {
+    assert.ok(page.includes("images/campus/" + name));
+    assert.equal(asset("images/campus/" + name).toString("ascii", 8, 12), "WEBP");
+  }
+  assert.match(page, /Lloyd Pugh/);
+  assert.doesNotMatch(page, /raleigh-garden|sprinter\.svg/);
   for (const anchor of ["experience", "people", "businesses", "get-involved"]) {
     assert.ok(page.includes('id="' + anchor + '"'), anchor);
   }
+});
+
+test("directions distinguish the entrance from visitor parking", () => {
+  const page = readFileSync(new URL("../app/page.tsx", import.meta.url), "utf8");
+  const config = readFileSync(new URL("../lib/site-config.ts", import.meta.url), "utf8");
+  const invite = asset("solvesprint.ics").toString().replace(/\r\n /g, "");
+  assert.match(page, /Albright Entrepreneurship Garage/);
+  assert.match(page, /1017 Main Campus Drive/);
+  assert.match(page, /event\.parkingMap/);
+  assert.match(config, /Poulton lot across from Hunt Library/);
+  assert.match(invite, /Parking: Poulton lot across from Hunt Library/);
+  assert.match(config, /entrepreneurship\.ncsu\.edu\/spaces\/garage\/visit-the-garage\/directions-and-parking/);
 });

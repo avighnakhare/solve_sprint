@@ -7,19 +7,20 @@ export function Footer() {
     <div className="footer-main">
       <div className="footer-intro">
         <SiteBrand />
-        <p>A free business competition for students in grades 6 to 12 in Raleigh.</p>
+        <p>A student-led business competition for grades 6 to 12.</p>
         <span className="footer-campus-label">NC State University, Raleigh, North Carolina</span>
       </div>
       <div><p className="eyebrow">Explore</p><nav aria-label="Footer navigation">
-        <Link href="/events">The next event</Link>
+        <Link href="/events">Event schedule</Link>
         <Link href="/how-it-works">How it works</Link>
         <Link href="/about">Meet the organizers</Link>
-        <Link href="/get-involved">Get involved</Link>
+        <Link href="/volunteer">Volunteer</Link>
+        <Link href="/organization">For businesses</Link>
       </nav></div>
       <div className="footer-contact">
-        <p className="eyebrow">Let’s talk</p><p>Questions, ideas, or a challenge to share?</p>
-        <a href={`mailto:${CONTACT_CONFIG.generalEmail}`} className="text-link">Email the organizers <span aria-hidden="true">↗</span></a>
-        <span>{CONTACT_CONFIG.generalEmail}</span>
+        <p className="eyebrow">Contact</p>
+        <a href={`mailto:${CONTACT_CONFIG.generalEmail}`} className="text-link">{CONTACT_CONFIG.generalEmail}</a>
+        <p><a href="https://www.instagram.com/joinsolvesprint/">@joinsolvesprint</a></p>
       </div>
     </div>
     <div className="footer-bottom">

@@ -15,12 +15,11 @@ export const TENTATIVE_SCHEDULE = [
 ];
 
 export function EventSchedule() {
-  return <section id="schedule" className="ss-wrap ss-block ss-split">
+  return <section id="schedule" className="ss-width ss-block ss-columns">
     <div>
-      <p className="ss-label">Tentative schedule</p>
-      <h2>Competition day</h2>
-      <p><strong>{EVENT_CONFIG.date}</strong><br/>{EVENT_CONFIG.venue}</p>
-      <p>Each round lasts 90 minutes. You&apos;ll stay with the same teammates all day.</p>
+      <h2>Saturday&apos;s schedule</h2>
+      <p><strong>{EVENT_CONFIG.date}</strong><br/>{EVENT_CONFIG.hours}</p>
+      <p>The schedule is tentative. We&apos;ll email you if any times change.</p>
       <a className="ss-calendar" href="/solvesprint.ics" download="SolveSprint-2027.ics"><CalendarPlus size={19} aria-hidden="true" />Add to calendar</a>
     </div>
     <ol>{TENTATIVE_SCHEDULE.map(([time, title]) => <li key={time} className={title.startsWith("Round") ? "ss-round" : undefined}>

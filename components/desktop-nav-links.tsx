@@ -4,10 +4,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 export const EVENT_NAV_LINKS = [
-  { href: "/#experience", label: "The experience" },
-  { href: "/#businesses", label: "The challenges" },
-  { href: "/#schedule", label: "The day" },
-  { href: "/#faq", label: "Questions" },
+  { href: "/#about", label: "How it works" },
+  { href: "/#schedule", label: "Schedule" },
+  { href: "/#families", label: "Directions" },
+  { href: "/#faq", label: "FAQ" },
+  { href: "/#people", label: "Our team" },
 ];
 export const NAV_LINKS = EVENT_NAV_LINKS;
 

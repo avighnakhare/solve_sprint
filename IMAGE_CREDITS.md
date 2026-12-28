@@ -1,10 +1,16 @@
-# Image Credits
+# Image credits
 
-All photographs used on the SolveSprint website are sourced from [Pexels](https://www.pexels.com/) and used under the [Pexels License](https://www.pexels.com/license/), which permits free commercial use without attribution. Attribution is provided voluntarily below.
+## January 2027 homepage
 
-> **Disclaimer:** Subjects in these photographs are not affiliated with, endorsed by, or participants of SolveSprint™. All images are stock photography used for illustrative purposes only.
+The campus photos show NC State's Albright Entrepreneurship Garage. They do not depict an earlier SolveSprint competition.
 
----
+- [NC State students at a table](https://entrepreneurship.ncsu.edu/news/2025/03/13/the-albright-entrepreneurship-garage-is-a-space-for-collaboration-teamwork-and-more/) by Lloyd Pugh, published by NC State Entrepreneurship.
+- [The Garage interior](https://entrepreneurship.ncsu.edu/spaces/garage/) from NC State Entrepreneurship.
+- The organizer photos are the existing SolveSprint portraits of Avighna Khare and Kavish Shah.
+
+## Earlier stock photography
+
+The following credits apply to the earlier [Pexels](https://www.pexels.com/) images. See the [Pexels License](https://www.pexels.com/license/). These photographs do not show SolveSprint participants.
 
 ## Students Collaborating
 

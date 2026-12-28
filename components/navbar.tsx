@@ -9,7 +9,7 @@ export function Navbar() {
       <SiteBrand />
       <DesktopNavLinks />
       <div className="navigation-actions">
-        <a className="button button-small navigation-cta" href={STUDENT_ACTION.url}>{STUDENT_ACTION.label} <span aria-hidden="true">↗</span></a>
+        <a className="button button-small navigation-cta" href={STUDENT_ACTION.url}>{STUDENT_ACTION.label}</a>
         <MobileMenu />
       </div>
     </div></div>

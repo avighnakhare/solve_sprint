@@ -790,3 +790,40 @@ body { margin: 0; font-size: 16px; }
 .system-state__inner > span { display: block; color: var(--event-muted); font-size: 15px; line-height: 1.8; }
 .system-state__inner > div { display: flex; flex-wrap: wrap; align-items: center; gap: 25px; margin-top: 30px; }
 .system-state__inner button { border: 1px solid var(--red); background: var(--red); color: white; padding: 12px 25px; font-size: 14px; cursor: pointer; }
+
+/* Shared public navigation */
+.navigation-bar, .mobile-menu-panel { background: white; }
+.navigation-inner, .site-footer .site-container { width: min(1152px,86%); }
+.navigation-inner { height: 88px; }
+.navigation-inner .site-wordmark { width: 173px; }
+.desktop-navigation { gap: clamp(22px,2.7vw,42px); margin-right: 12px; }
+.desktop-navigation a, .navigation-cta { font-size: 1rem; font-weight: 600; }
+.navigation-cta { border-radius: 6px; padding: 12px 23px; line-height: 1.3; }
+.site-footer { background: white; }
+.footer-main .eyebrow { font: 600 1.12rem/1.3 var(--font-body),sans-serif; text-transform: none; color: var(--event-ink); letter-spacing: 0; }
+.footer-main nav a, .footer-main .text-link, .footer-contact > p:not(.eyebrow), .footer-intro > p { font-size: 1rem; overflow-wrap: anywhere; }
+.footer-contact > p:not(.eyebrow) { margin-top: 10px; }
+.footer-contact a { text-decoration: underline; text-underline-offset: 4px; }
+.footer-campus-label, .footer-bottom { font-size: .88rem; }
+.footer-bottom, .footer-bottom > div { flex-wrap: wrap; }
+@media(max-width: 1040px) {
+  .navigation-inner, .site-footer .site-container { width: 89%; }
+}
+@media(max-width: 1000px) {
+  .navigation-inner { height: 74px; }
+  .menu-trigger { font-size: 1rem; font-weight: 550; min-width: 44px; justify-content: center; }
+}
+@media(max-width: 760px) {
+  .navigation-inner, .site-footer .site-container { width: calc(100% - 44px); }
+  .navigation-inner .site-wordmark { width: min(42vw,160px); }
+  .menu-trigger > span:first-child { display: none; }
+  .navigation-inner .navigation-cta { display: inline-flex; font-size: .92rem; padding: 10px 15px; white-space: nowrap; }
+  .navigation-actions { gap: 6px; }
+  .navigation-inner { gap: 6px; height: 70px; }
+  .footer-main { grid-template-columns: 100%; gap: 36px; }
+}
+@media(max-width: 365px) {
+  .navigation-inner .site-wordmark { width: 36vw; }
+  .navigation-inner .navigation-cta { font-size: .86rem; padding-inline: 10px; }
+  .navigation-inner { width: calc(100% - 24px); }
+}
