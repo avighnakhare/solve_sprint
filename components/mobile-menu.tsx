@@ -5,6 +5,12 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { EVENT_NAV_LINKS } from "./desktop-nav-links";
 
+const MOBILE_LINKS = [
+  ...EVENT_NAV_LINKS,
+  { href: "/#practice", label: "Try a challenge" },
+  { href: "/#get-involved", label: "Get involved" },
+];
+
 export function MobileMenu() {
   const [isOpen, setIsOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -37,12 +43,10 @@ export function MobileMenu() {
       <span className={`menu-lines ${isOpen ? "is-open" : ""}`} aria-hidden="true"><i /><i /></span>
     </button>
     {isOpen && <nav id="mobile-menu-panel" className="mobile-menu-panel" aria-label="Mobile navigation">
-      {EVENT_NAV_LINKS.map(({ href, label }) =>
+      {MOBILE_LINKS.map(({ href, label }) =>
         <Link key={href} href={pathname === "/" ? href.slice(1) : href} onClick={() => setIsOpen(false)}>
           {label}<span aria-hidden="true">↗</span>
         </Link>)}
-      <Link href="/#practice" onClick={() => setIsOpen(false)}>Try a challenge<span aria-hidden="true">↗</span></Link>
-      <Link href="/get-involved" onClick={() => setIsOpen(false)}>Get involved<span aria-hidden="true">↗</span></Link>
     </nav>}
   </div>;
 }

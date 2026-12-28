@@ -38,6 +38,7 @@ export default function getNextConfig(phase) {
     },
     async redirects() {
       return [
+        { source: "/get-involved", destination: "/#get-involved", permanent: false },
         { source: "/student/signup", destination: "/student", permanent: false },
         { source: "/student/my-challenges", destination: "/student", permanent: false },
         { source: "/student/profile", destination: "/student", permanent: false },

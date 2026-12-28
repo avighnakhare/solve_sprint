@@ -13,7 +13,7 @@ export function EventStatus({
   heading = "The first event is being built now.",
   copy = "We are gathering student interest, speaking with local organizations, and working through venue and event details. Confirmed information will be posted here as it is finalized.",
   ctaText = "Get event updates",
-  ctaHref = "/get-involved",
+  ctaHref = "/#get-involved",
   className = "",
 }: EventStatusProps) {
   return (

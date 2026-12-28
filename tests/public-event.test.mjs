@@ -72,3 +72,15 @@ test("directions distinguish the entrance from visitor parking", () => {
   assert.match(invite, /Parking: Poulton lot across from Hunt Library/);
   assert.match(config, /entrepreneurship\.ncsu\.edu\/spaces\/garage\/visit-the-garage\/directions-and-parking/);
 });
+
+test("Get involved leads straight to the homepage registration section", () => {
+  const source = path => readFileSync(new URL("../" + path, import.meta.url), "utf8");
+  const homepage = source("app/page.tsx");
+  assert.match(homepage, /<section id="get-involved"[^>]*>[^]*?<SignupLink \/>/);
+  for (const path of ["components/mobile-menu.tsx", "components/footer.tsx"]) {
+    const nav = source(path);
+    assert.match(nav, /"\/#get-involved"/);
+    assert.doesNotMatch(nav, /"\/(get-involved|organization|volunteer)"/);
+  }
+  assert.match(source("app/get-involved/page.tsx"), /redirect\("\/#get-involved"\)/);
+});

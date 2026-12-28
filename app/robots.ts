@@ -13,7 +13,6 @@ export default function robots(): MetadataRoute.Robots {
         "/student",
         "/organization",
         "/volunteer",
-        "/get-involved",
         "/about",
         "/legal",
         "/rules",

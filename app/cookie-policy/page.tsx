@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { LegalPage, LegalSection, LegalCallout } from "@/components/legal-page";
 import { LEGAL_META } from "@/lib/legal-meta";
@@ -58,7 +59,7 @@ export default function CookiePolicyPage() {
 
       <LegalSection id="s4" number={4} title="Cookie Controls & Contact">
         <p>
-          You can block or clear cookies at any time using your web browser settings. For questions regarding our privacy practices, contact our team via the <a href="/get-involved">Get Involved page</a>.
+          You can block or clear cookies at any time using your web browser settings. For questions regarding our privacy practices, <Link href="/#people">contact the organizers</Link>.
         </p>
       </LegalSection>
     </LegalPage>

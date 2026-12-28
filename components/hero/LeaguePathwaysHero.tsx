@@ -24,7 +24,7 @@ export function LeaguePathwaysHero() {
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <Link
-                href="/get-involved"
+                href="/#get-involved"
                 className="inline-flex min-h-[48px] items-center justify-center rounded-xl bg-orange-600 px-6 py-3 text-[15px] font-semibold text-white transition-all hover:bg-orange-700 shadow-sm"
               >
                 Register your interest

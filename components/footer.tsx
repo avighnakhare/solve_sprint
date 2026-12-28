@@ -14,8 +14,7 @@ export function Footer() {
         <Link href="/events">Event schedule</Link>
         <Link href="/how-it-works">How it works</Link>
         <Link href="/about">Meet the organizers</Link>
-        <Link href="/volunteer">Volunteer</Link>
-        <Link href="/organization">For businesses</Link>
+        <Link href="/#get-involved">Get involved</Link>
       </nav></div>
       <div className="footer-contact">
         <p className="eyebrow">Contact</p>

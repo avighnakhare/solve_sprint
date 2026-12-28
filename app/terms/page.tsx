@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { LegalPage, LegalSection, LegalCallout } from "@/components/legal-page";
 import { LEGAL_META } from "@/lib/legal-meta";
@@ -98,7 +99,7 @@ export default function TermsPage() {
 
       <LegalSection id="s9" number={9} title="Changes & Contact">
         <p>
-          SolveSprint reserves the right to update these Terms at any time. For questions regarding these Terms, contact our team via the <a href="/get-involved">Get Involved page</a>.
+          SolveSprint reserves the right to update these Terms at any time. For questions regarding these Terms, <Link href="/#people">contact the organizers</Link>.
         </p>
       </LegalSection>
     </LegalPage>
